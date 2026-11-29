@@ -36,27 +36,27 @@ impl fmt::Display for Style {
 }
 
 impl Style {
-    /// Copy self, set foreground color, and return self
-    pub fn foreground(mut self, color: Option<Color>) -> Self {
-        self.foreground = color;
+    /// Set foreground color and return a mutable reference to self
+    pub fn foreground(&mut self, color: Color) -> &mut Self {
+        self.foreground = Some(color);
         self
     }
 
-    /// Copy self, set background color, and return self
-    pub fn background(mut self, color: Option<Color>) -> Self {
-        self.background = color;
+    /// Set background color and return a mutable reference to self
+    pub fn background(&mut self, color: Color) -> &mut Self {
+        self.background = Some(color);
         self
     }
 
-    /// Copy self, set whether to be italic, not be italic, or inherit, and return self
-    pub fn italic(mut self, italic: Option<bool>) -> Self {
-        self.italic = italic;
+    /// Set whether to be italic and return a mutable reference to self
+    pub fn italic(&mut self, italic: bool) -> &mut Self {
+        self.italic = Some(italic);
         self
     }
 
-    /// Copy self, wet whether to be bold, not be bold, or inherit, and return self
-    pub fn bold(mut self, bold: Option<bool>) -> Self {
-        self.bold = bold;
+    /// Set whether to be bold and return a mutable reference to self
+    pub fn bold(&mut self, bold: bool) -> &mut Self {
+        self.bold = Some(bold);
         self
     }
 }
@@ -76,25 +76,31 @@ pub enum Color {
 impl Color {
     /// Get the ANSI foreground code of this `Color`
     pub fn as_foreground(&self) -> String {
-        match self {
+        let mut num = match self {
             Self::Red => "31".to_string(),
             Self::Blue => "34".to_string(),
             Self::Green => "32".to_string(),
             Self::White => "37".to_string(),
             Self::Black => "30".to_string(),
-            Self::RGB(r, g, b) => format!("\x1b[38;2;{r};{g};{b}m"),
-        }
+            Self::RGB(r, g, b) => format!("38;2;{r};{g};{b}"),
+        };
+        num.insert_str(0, "\x1b[");
+        num.push('m');
+        num
     }
 
     /// Get the ANSI background code of this `Color`
     pub fn as_background(&self) -> String {
-        match self {
+        let mut num = match self {
             Self::Red => "41".to_string(),
             Self::Blue => "44".to_string(),
             Self::Green => "42".to_string(),
             Self::White => "47".to_string(),
             Self::Black => "40".to_string(),
-            Self::RGB(r, g, b) => format!("\x1b[48;2;{r};{g};{b}m"),
-        }
+            Self::RGB(r, g, b) => format!("48;2;{r};{g};{b}"),
+        };
+        num.insert_str(0, "\x1b[");
+        num.push('m');
+        num
     }
 }
