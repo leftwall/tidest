@@ -19,10 +19,10 @@ macro_rules! row {
 
 /// Create a new Widget with the Column Layout
 #[macro_export]
-macro_rules! column {
+macro_rules! col {
     ( $( $x:expr ),* ) => {
         {
-            let mut column = tidest::render::Widget::new(tidest::render::Layout::new_row());
+            let mut column = tidest::render::Widget::new(tidest::render::Layout::new_column());
 
             $(
                 column.add_child($x);

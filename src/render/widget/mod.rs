@@ -43,7 +43,7 @@ impl Widget {
     }
 
     /// Render this Widget into a String
-    pub fn render(&self, context: &mut RenderContext) -> Render {
+    pub fn render(&self, context: RenderContext) -> Render {
         self.layout.render(self.styling, context)
     }
 }
@@ -84,9 +84,9 @@ impl Layout {
     }
 
     /// Render this Layout with the given Style and RenderContext
-    pub fn render(&self, styling: Style, context: &mut RenderContext) -> Render {
+    pub fn render(&self, styling: Style, context: RenderContext) -> Render {
         match self {
-            Self::Label(text) => Render::from(format!("{styling}{text}")),
+            Self::Label(text) => Render::new(format!("{styling}{text}"), text.len()),
             Self::Row(children) => Self::render_row(children, styling, context),
             Self::Column(children) => Self::render_column(children, styling, context),
         }

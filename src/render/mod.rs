@@ -47,6 +47,9 @@ pub struct Render {
 
     /// The width of the widget before styling was applied
     width: usize,
+
+    /// The height of the widget
+    height: usize,
 }
 
 impl From<String> for Render {
@@ -54,7 +57,8 @@ impl From<String> for Render {
     /// along with all the other text
     fn from(value: String) -> Self {
         Self {
-            width: value.split('\n').count(),
+            height: value.split('\n').count(),
+            width: width(&value),
             text: value,
         }
     }
@@ -64,6 +68,7 @@ impl Render {
     /// Create a new Render
     pub fn new(text: String, width: usize) -> Self {
         Self {
+            height: text.split('\n').count(),
             text,
             width,
         }
@@ -78,4 +83,17 @@ impl Render {
     pub fn width(&self) -> usize {
         self.width
     }
+}
+
+fn width(render: &String) -> usize {
+    let mut width = 0;
+
+    for line in render.split('\n') {
+        let line_width = line.len();
+        if line_width > width {
+            width = line_width;
+        }
+    }
+
+    width
 }

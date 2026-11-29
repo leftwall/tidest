@@ -19,7 +19,7 @@ pub static SWITCH_TO_ALT_BUFFER: &str = "\x1b[?1049h";
 pub static SWITCH_TO_ORIGINAL_BUFFER: &str = "\x1b[?1040l";
 
 /// ANSI code to clear screen
-pub static CLEAR: &str = "\x1b[2J";
+pub static CLEAR: &str = "\x1b[2J\x1b[3J";
 
 /// # Style
 /// Hold information about an object's styling

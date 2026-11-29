@@ -5,7 +5,7 @@ use super::{Style, Layout, Widget, RenderContext, Render};
 
 impl Layout {
     /// Render a Vec of children, assuming that they're in a vertical column
-    pub fn render_column(children: &Vec<Widget>, styling: Style, context: &mut RenderContext) -> Render {
+    pub fn render_column(children: &Vec<Widget>, styling: Style, mut context: RenderContext) -> Render {
         let mut buffer = String::new();
         let mut width = 0;
 
@@ -17,14 +17,14 @@ impl Layout {
             }
 
             buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
-            context.y += 1;
+            context.y += render.height as u64;
         }
 
         Render::new(buffer, width)
     }
 
     /// Render a Vec of children, assuming that they're in a horizontal row
-    pub fn render_row(children: &Vec<Widget>, styling: Style, context: &mut RenderContext) -> Render {
+    pub fn render_row(children: &Vec<Widget>, styling: Style, mut context: RenderContext) -> Render {
         let mut buffer = String::new();
         let mut width = 0;
 
