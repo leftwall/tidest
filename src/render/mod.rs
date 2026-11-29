@@ -37,3 +37,45 @@ impl RenderContext {
         }
     }
 }
+
+/// # Render
+/// Holds information about a rendered Widget
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub struct Render {
+    /// The complete text that the Widget rendered into
+    text: String,
+
+    /// The width of the widget before styling was applied
+    width: usize,
+}
+
+impl From<String> for Render {
+    /// Be cautious using this as it just splits at newlines; ANSI escape sequences are counted
+    /// along with all the other text
+    fn from(value: String) -> Self {
+        Self {
+            width: value.split('\n').count(),
+            text: value,
+        }
+    }
+}
+
+impl Render {
+    /// Create a new Render
+    pub fn new(text: String, width: usize) -> Self {
+        Self {
+            text,
+            width,
+        }
+    }
+    
+    /// Borrow the text of the render as an &str
+    pub fn as_str(&self) -> &str {
+        self.text.as_str()
+    }
+
+    /// Get the width of the Render
+    pub fn width(&self) -> usize {
+        self.width
+    }
+}

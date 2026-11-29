@@ -1,0 +1,43 @@
+//! # composite
+//! Holds logic for Widgets that hold other Widgets, and thus composite their children
+
+use super::{Style, Layout, Widget, RenderContext, Render};
+
+impl Layout {
+    /// Render a Vec of children, assuming that they're in a vertical column
+    pub fn render_column(children: &Vec<Widget>, styling: Style, context: &mut RenderContext) -> Render {
+        let mut buffer = String::new();
+        let mut width = 0;
+
+        for child in children {
+            let render = child.render(context);
+            let render_width = render.width();
+            if render_width > width {
+                width = render_width;
+            }
+
+            buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
+            context.y += 1;
+        }
+
+        Render::new(buffer, width)
+    }
+
+    /// Render a Vec of children, assuming that they're in a horizontal row
+    pub fn render_row(children: &Vec<Widget>, styling: Style, context: &mut RenderContext) -> Render {
+        let mut buffer = String::new();
+        let mut width = 0;
+
+        for child in children {
+            let render = child.render(context);
+            let render_width = render.width();
+            width += render_width;
+
+            buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
+
+            context.x += render_width as u64;
+        }
+
+        Render::new(buffer, width)
+    }
+}

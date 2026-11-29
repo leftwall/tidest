@@ -2,8 +2,9 @@
 //! This module holds the logic for widgets and their layouts.
 
 pub mod helpers;
+pub mod composite;
 
-use super::Style;
+use super::{Style, RenderContext, Render};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
@@ -40,6 +41,11 @@ impl Widget {
     pub fn add_child(&mut self, child: Self) {
         self.layout.add_child(child);
     }
+
+    /// Render this Widget into a String
+    pub fn render(&self, context: &mut RenderContext) -> Render {
+        self.layout.render(self.styling, context)
+    }
 }
 
 /// # Layout
@@ -71,9 +77,18 @@ impl Layout {
     /// stderr
     pub fn add_child(&mut self, child: Widget) {
         match self {
-            Self::Column(children) => { children.push(child); }
-            Self::Row(children) => { children.push(child); }
-            _ => { eprintln!("WARNING: render::widget::Layout::add_child(): Labels can't have children"); }
+            Self::Column(children) => children.push(child),
+            Self::Row(children) => children.push(child),
+            _ => eprintln!("WARNING: render::widget::Layout::add_child(): Labels can't have children"),
+        }
+    }
+
+    /// Render this Layout with the given Style and RenderContext
+    pub fn render(&self, styling: Style, context: &mut RenderContext) -> Render {
+        match self {
+            Self::Label(text) => Render::from(format!("{styling}{text}")),
+            Self::Row(children) => Self::render_row(children, styling, context),
+            Self::Column(children) => Self::render_column(children, styling, context),
         }
     }
 }
