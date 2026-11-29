@@ -1,6 +1,8 @@
 //! # widget
 //! This module holds the logic for widgets and their layouts.
 
+pub mod helpers;
+
 use super::Style;
 
 /// # Widget
@@ -21,9 +23,22 @@ impl Widget {
         }
     }
 
+    /// Create a new Widget with a Label Layout
+    pub fn new_label(text: impl ToString) -> Self {
+        Self {
+            styling: Default::default(),
+            layout: Layout::Label(text.to_string()),
+        }
+    }
+
     /// Get a mutable reference to the widget's style object
     pub fn style(&mut self) -> &mut Style {
         &mut self.styling
+    }
+
+    /// Add another widget to this widget as a child
+    pub fn add_child(&mut self, child: Self) {
+        self.layout.add_child(child);
     }
 }
 
@@ -50,5 +65,15 @@ impl Layout {
     /// Create a new Row Layout
     pub fn new_row() -> Self {
         Self::Row(Vec::new())
+    }
+
+    /// Add another widget to this Layout as a child. If this Layout is a Label, print a warning to
+    /// stderr
+    pub fn add_child(&mut self, child: Widget) {
+        match self {
+            Self::Column(children) => { children.push(child); }
+            Self::Row(children) => { children.push(child); }
+            _ => { eprintln!("WARNING: render::widget::Layout::add_child(): Labels can't have children"); }
+        }
     }
 }
