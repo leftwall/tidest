@@ -3,6 +3,24 @@
 
 use std::fmt;
 
+/// ANSI code to reset all styling
+pub static RESET: &str = "\x1b[0m";
+
+/// ANSI code to hide the cursor
+pub static HIDE_CURSOR: &str = "\x1b[?25l";
+
+/// ANSI code to show the cursor
+pub static SHOW_CURSOR: &str = "\x1b[?25h]";
+
+/// ANSI code to switch to alternate screen buffer
+pub static SWITCH_TO_ALT_BUFFER: &str = "\x1b[?1049h";
+
+/// ANSI code to switch to original screen buffer
+pub static SWITCH_TO_ORIGINAL_BUFFER: &str = "\x1b[?1040l";
+
+/// ANSI code to clear screen
+pub static CLEAR: &str = "\x1b[2J";
+
 /// # Style
 /// Hold information about an object's styling
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Hash)]
