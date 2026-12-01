@@ -4,7 +4,7 @@
 pub mod helpers;
 pub mod composite;
 
-use super::{Style, RenderContext, Render};
+use super::{Style, RenderContext, Render, width};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
@@ -86,9 +86,17 @@ impl Layout {
     /// Render this Layout with the given Style and RenderContext
     pub fn render(&self, styling: Style, context: RenderContext) -> Render {
         match self {
-            Self::Label(text) => Render::new(format!("{styling}{text}"), text.len()),
+            Self::Label(text) => Render::new(format!("{styling}{}", text.replace('\n', format!("\n\x1b[{}C", jump_amount(context.x)).as_str())), width(text)),
             Self::Row(children) => Self::render_row(children, styling, context),
             Self::Column(children) => Self::render_column(children, styling, context),
         }
+    }
+}
+
+fn jump_amount(x: u64) -> u64 {
+    if x > 1 {
+        x - 1
+    } else {
+        x
     }
 }

@@ -85,7 +85,8 @@ impl Render {
     }
 }
 
-fn width(render: &String) -> usize {
+/// Get the length of the longest line in a String
+pub fn width(render: &String) -> usize {
     let mut width = 0;
 
     for line in render.split('\n') {

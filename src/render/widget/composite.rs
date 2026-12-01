@@ -17,7 +17,7 @@ impl Layout {
             }
 
             buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
-            context.y += render.height as u64;
+            context.y += render.height as u64 + styling.column_child_pad();
         }
 
         Render::new(buffer, width)
@@ -35,7 +35,7 @@ impl Layout {
 
             buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
 
-            context.x += render_width as u64;
+            context.x += render_width as u64 + styling.row_child_pad();
         }
 
         Render::new(buffer, width)

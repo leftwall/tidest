@@ -23,12 +23,27 @@ pub static CLEAR: &str = "\x1b[2J\x1b[3J";
 
 /// # Style
 /// Hold information about an object's styling
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Style {
     foreground: Option<Color>,
     background: Option<Color>,
     italic: Option<bool>,
     bold: Option<bool>,
+    row_child_pad: u64,
+    column_child_pad: u64,
+}
+
+impl Default for Style {
+    fn default() -> Self {
+        Self {
+            foreground: None,
+            background: None,
+            italic: None,
+            bold: None,
+            row_child_pad: 1, // u64 defaults to 0, so we implement Default manually
+            column_child_pad: 0,
+        }
+    }
 }
 
 impl fmt::Display for Style {
@@ -76,6 +91,26 @@ impl Style {
     pub fn bold(&mut self, bold: bool) -> &mut Self {
         self.bold = Some(bold);
         self
+    }
+
+    /// Get the number of characters of padding between child Widgets in a Row
+    pub fn row_child_pad(&self) -> u64 {
+        self.row_child_pad
+    }
+
+    /// Get the number of lines of padding between child Widgets in a Column
+    pub fn column_child_pad(&self) -> u64 {
+        self.column_child_pad
+    }
+
+    /// Set the number of characters of padding between child Widgets in a Row
+    pub fn set_row_child_pad(&mut self, pad: u64) {
+        self.row_child_pad = pad;
+    }
+
+    /// Set the number of characters of padding between child Widgets in a column
+    pub fn set_column_child_pad(&mut self, pad: u64) {
+        self.column_child_pad = pad;
     }
 }
 
