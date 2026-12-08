@@ -1,6 +1,9 @@
 //! # input
 //! Logic for getting terminal input and writing inputs to a channel
 
+pub mod io_helpers;
+pub use io_helpers::*;
+
 use std::io::{Result as IoResult, Error, Read, stdin};
 
 /// # Input

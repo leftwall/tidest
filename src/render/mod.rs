@@ -6,7 +6,7 @@ pub mod widget;
 pub use style::*;
 pub use widget::*;
 
-use terminal_size::{Width, Height, terminal_size};
+use super::runtime::input::{terminal_width, terminal_height};
 
 /// # RenderContext
 /// Holds information about the current rendering. Used to coordinate layouts.
@@ -28,12 +28,11 @@ pub struct RenderContext {
 impl RenderContext {
     /// Create a new RenderContext
     pub fn new() -> Self {
-        let (Width(max_width), Height(terminal_height)) = terminal_size().expect("render::RenderContext::new(): Couldn't get terminal size");
         Self {
             x: 1,
             y: 1,
-            max_width,
-            terminal_height,
+            max_width: terminal_width(),
+            terminal_height: terminal_height(),
         }
     }
 }

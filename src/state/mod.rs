@@ -5,8 +5,8 @@ pub mod event;
 
 use super::*;
 
-/// # State<T>
-/// State<T> is used for capabilities that all state systems should have. It is used by the runtime
+/// # State
+/// State is used for capabilities that all state systems should have. It is used by the runtime
 /// too run all logic written by the library implementor.
 pub trait State<T>
 where
