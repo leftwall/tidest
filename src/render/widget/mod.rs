@@ -4,6 +4,8 @@
 pub mod helpers;
 pub mod composite;
 
+pub use helpers::label;
+
 use super::{Style, RenderContext, Render, width};
 
 /// # Widget
@@ -24,22 +26,15 @@ impl Widget {
         }
     }
 
-    /// Create a new Widget with a Label Layout
-    pub fn new_label(text: impl ToString) -> Self {
-        Self {
-            styling: Default::default(),
-            layout: Layout::Label(text.to_string()),
-        }
-    }
-
     /// Get a mutable reference to the widget's style object
     pub fn style(&mut self) -> &mut Style {
         &mut self.styling
     }
 
-    /// Add another widget to this widget as a child
-    pub fn add_child(&mut self, child: Self) {
+    /// Add another widget to this widget as a child. Return self
+    pub fn add_child(mut self, child: Self) -> Self {
         self.layout.add_child(child);
+        self
     }
 
     /// Render this Widget into a String

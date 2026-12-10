@@ -1,18 +1,17 @@
 //! # helpers
-//! Module containing a few macros to help quickly build Widget trees
+//! Module containing a few macros and functions to help quickly build Widget trees
+
+use super::{Widget, Layout};
 
 /// Create a new Widget with the Row Layout
 #[macro_export]
 macro_rules! row {
     ( $( $x:expr ),* ) => {
         {
-            let mut row = tidest::render::Widget::new(tidest::render::Layout::new_row());
-
+            tidest::render::Widget::new(tidest::render::Layout::new_row())
             $(
-                row.add_child($x);
+                .add_child($x)
             )*
-
-            row
         }
     }
 }
@@ -22,13 +21,15 @@ macro_rules! row {
 macro_rules! col {
     ( $( $x:expr ),* ) => {
         {
-            let mut column = tidest::render::Widget::new(tidest::render::Layout::new_column());
-
+            tidest::render::Widget::new(tidest::render::Layout::new_column())
             $(
-                column.add_child($x);
+                .add_child($x)
             )*
-
-            column
         }
     }
+}
+
+/// Create a new Widget with the Label Layout
+pub fn label(text: impl ToString) -> Widget {
+    Widget::new(Layout::Label(text.to_string()))
 }
