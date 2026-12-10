@@ -13,9 +13,6 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
             if let Some(widget) = self.state.build() {
                 print!("{CLEAR}{}", widget.render(RenderContext::new()).as_str());
             } else {
-                for sender in &mut self.exit_channels {
-                    let _ = sender.send(());
-                }
                 break;
             }
 
@@ -35,6 +32,10 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
             if let Ok(input) = input::Input::get() {
                 self.state.update(U::from(input));
             }
+        }
+
+        for sender in &mut self.exit_channels {
+            let _ = sender.send(());
         }
 
         print!("{SWITCH_TO_ORIGINAL_BUFFER}");
