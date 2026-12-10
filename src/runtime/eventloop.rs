@@ -18,8 +18,13 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
 
             let mut should_continue = false;
             for receiver in &mut self.event_channels {
-                if let Ok(event) = receiver.try_recv() {
-                    self.state.update(event);
+                // if you receive something, check if it has an event
+                if let Ok(received) = receiver.try_recv() {
+                    // if there is an event, update and render. otherwise, just render
+                    if let Some(event) = received {
+                        self.state.update(event);
+                    }
+
                     should_continue = true;
                 }
             }

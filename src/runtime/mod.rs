@@ -3,6 +3,7 @@
 
 pub mod input;
 mod eventloop;
+mod channels;
 
 use super::state::{State, event::Event};
 
@@ -16,7 +17,7 @@ where
     U: Event,
 {
     exit_channels: Vec<Sender<()>>,
-    event_channels: Vec<Receiver<U>>,
+    event_channels: Vec<Receiver<Option<U>>>,
     state: T,
 }
 
