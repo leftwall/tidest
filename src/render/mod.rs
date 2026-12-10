@@ -97,13 +97,3 @@ pub fn width(render: &String) -> usize {
 
     width
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn simple_render() -> String {
-        row![]
-    }
-}
