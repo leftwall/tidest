@@ -16,7 +16,7 @@ pub static SHOW_CURSOR: &str = "\x1b[?25h]";
 pub static SWITCH_TO_ALT_BUFFER: &str = "\x1b[?1049h";
 
 /// ANSI code to switch to original screen buffer
-pub static SWITCH_TO_ORIGINAL_BUFFER: &str = "\x1b[?1040l";
+pub static SWITCH_TO_ORIGINAL_BUFFER: &str = "\x1b[?1049l";
 
 /// ANSI code to clear screen
 pub static CLEAR: &str = "\x1b[2J\x1b[3J";
