@@ -4,17 +4,22 @@
 use super::*;
 use crate::render::RenderContext;
 use crate::render::style::*;
+use input::{set_stdin_nonblocking, enter_raw_mode, exit_raw_mode};
+
+use std::io::{stdout, Write};
 
 impl<T: State<U>, U: Event> Runtime<T, U> {
     /// Run an event loop
     pub fn event_loop(&mut self) {
         print!("{SWITCH_TO_ALT_BUFFER}");
+        set_stdin_nonblocking();
+        enter_raw_mode();
+
+        let mut skip_render = false;
+
         loop {
-            if let Some(widget) = self.state.build() {
-                print!("{CLEAR}{}", widget.render(RenderContext::new()).as_str());
-            } else {
-                break;
-            }
+            if !skip_render && self.render() { break; }
+            skip_render = false;
 
             let mut should_continue = false;
             for receiver in &mut self.event_channels {
@@ -36,6 +41,8 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
             // get input
             if let Ok(input) = input::Input::get() {
                 self.state.update(U::from(input));
+            } else {
+                skip_render = true;
             }
         }
 
@@ -44,5 +51,17 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
         }
 
         print!("{SWITCH_TO_ORIGINAL_BUFFER}");
+        exit_raw_mode();
+    }
+
+    // return whether to break the loop
+    fn render(&self) -> bool {
+        if let Some(widget) = self.state.build() {
+            print!("\x1b[H{CLEAR}{}", widget.render(RenderContext::new()).as_str());
+            let _ = stdout().flush();
+            false
+        } else {
+            true
+        }
     }
 }

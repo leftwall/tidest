@@ -43,9 +43,6 @@ impl Input {
         let mut stdin = stdin();
 
         let mut buffer = [0, 0];
-        if let Err(_) = stdin.read_exact(&mut buffer) {
-            return Ok(Self::Escape);
-        }
         if stdin.read_exact(&mut buffer).is_err() {
             return Ok(Self::Escape);
         }
