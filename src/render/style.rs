@@ -31,7 +31,7 @@ pub struct Style {
     bold: Option<bool>,
     row_child_pad: u64,
     column_child_pad: u64,
-    center: bool,
+    center: Option<bool>,
 }
 
 impl Default for Style {
@@ -43,7 +43,7 @@ impl Default for Style {
             bold: None,
             row_child_pad: 1, // u64 defaults to 0, so we implement Default manually
             column_child_pad: 0,
-            center: false,
+            center: None,
         }
     }
 }
@@ -95,6 +95,17 @@ impl Style {
         self
     }
 
+    /// Set whether to center the content
+    pub fn set_center(&mut self, center: bool) -> &mut Self {
+        self.center = Some(center);
+        self
+    }
+
+    /// Get whether to center the content
+    pub fn get_center(&self) -> Option<bool> {
+        self.center
+    }
+
     /// Get the number of characters of padding between child Widgets in a Row
     pub fn row_child_pad(&self) -> u64 {
         self.row_child_pad
@@ -106,13 +117,27 @@ impl Style {
     }
 
     /// Set the number of characters of padding between child Widgets in a Row
-    pub fn set_row_child_pad(&mut self, pad: u64) {
+    pub fn set_row_child_pad(&mut self, pad: u64) -> &mut Self {
         self.row_child_pad = pad;
+        self
     }
 
     /// Set the number of characters of padding between child Widgets in a column
-    pub fn set_column_child_pad(&mut self, pad: u64) {
+    pub fn set_column_child_pad(&mut self, pad: u64) -> &mut Self {
         self.column_child_pad = pad;
+        self
+    }
+
+    /// Create a new Style with this one's values, but using other's values where self's are None
+    pub fn fall_back_to(&self, other: Self) -> Self {
+        Self {
+            foreground: if self.foreground.is_some() { self.foreground } else { other.foreground },
+            background: if self.background.is_some() { self.background } else { other.background },
+            bold: if self.bold.is_some() { self.bold } else { other.bold },
+            italic: if self.italic.is_some() { self.italic } else { other.italic },
+            center: if self.center.is_some() { self.center } else { other.center },
+            ..*self
+        }
     }
 }
 
@@ -157,5 +182,17 @@ impl Color {
         num.insert_str(0, "\x1b[");
         num.push('m');
         num
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn style_fallback() {
+        let mut centered_parent = Style::default();
+        centered_parent.set_center(true);
+        assert!(Style::default().fall_back_to(centered_parent).get_center() == Some(true))
     }
 }

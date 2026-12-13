@@ -14,7 +14,7 @@ impl Layout {
         let mut width = 0;
 
         for child in children {
-            let render = child.render(context);
+            let render = child.render(context, Some(styling));
             let render_width = render.width();
             if render_width > width {
                 width = render_width;
@@ -46,7 +46,7 @@ impl Layout {
         context.max_width /= children.len() as u16;
 
         for child in children {
-            let render = child.render(context);
+            let render = child.render(context, Some(styling));
             let render_width = render.width();
             width += render_width;
 

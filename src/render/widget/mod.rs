@@ -38,8 +38,13 @@ impl Widget {
     }
 
     /// Render this Widget into a String
-    pub fn render(&self, context: RenderContext) -> Render {
-        self.layout.render(self.styling, context)
+    pub fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render {
+        let style = if let Some(style) = parent_style {
+            self.styling.fall_back_to(style)
+        } else {
+            self.styling
+        };
+        self.layout.render(style, context)
     }
 }
 
@@ -83,16 +88,28 @@ impl Layout {
     /// Render this Layout with the given Style and RenderContext
     pub fn render(&self, styling: Style, context: RenderContext) -> Render {
         match self {
-            Self::Label(text) => Render::new(
-                format!(
-                    "{styling}{}",
-                    text.replace('\n', format!("\n\x1b[{}C", jump_amount(context.x)).as_str())
-                ),
-                width(text),
-            ),
+            Self::Label(text) => Self::render_label(text, styling, context),
             Self::Row(children) => Self::render_row(children, styling, context),
             Self::Column(children) => Self::render_column(children, styling, context),
         }
+    }
+
+    fn render_label(text: &String, styling: Style, context: RenderContext) -> Render {
+        let offset = if styling.get_center() == Some(true) {
+            let width = super::width(text);
+            (context.max_width - width as u16) / 2
+        } else { 0 };
+
+        let mut text = text.clone();
+        text.insert(0, '\n');
+
+        Render::new(
+            format!(
+                "{styling}{}",
+                text.replace('\n', format!("\n\x1b[{}C", jump_amount(context.x) + offset as u64).split_at(1).1)
+            ),
+            width(&text),
+        )
     }
 }
 

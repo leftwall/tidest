@@ -61,7 +61,7 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
         if let Some(widget) = self.state.build() {
             print!(
                 "\x1b[H{CLEAR}{HIDE_CURSOR}{}",
-                widget.render(RenderContext::new()).as_str()
+                widget.render(RenderContext::new(), None).as_str()
             );
             let _ = stdout().flush();
             false

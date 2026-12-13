@@ -30,10 +30,13 @@ impl State<Message> for Counter {
             return None;
         }
 
-        Some(col![
+        let mut layout = col![
             label("Welcome to my counter app! Press Up to increase the number, Down do decrease the number, and q to exit!"),
             label(self.count)
-        ])
+        ];
+        layout.style().set_center(true);
+
+        Some(layout)
     }
 }
 

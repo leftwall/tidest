@@ -13,6 +13,6 @@ fn main() {
         .foreground(Color::Red)
         .bold(true)
         .set_row_child_pad(3);
-    let render = interface.render(RenderContext::new());
+    let render = interface.render(RenderContext::new(), None);
     println!("{CLEAR}{}{RESET}", render.as_str());
 }
