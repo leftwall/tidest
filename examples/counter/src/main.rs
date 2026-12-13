@@ -1,14 +1,17 @@
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, col};
+use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, col, render::style::Color};
 
 fn main() {
+    // Run an event loop using Tidest's Runtime
     Runtime::<Counter, Message>::new().event_loop();
 }
 
+// All state information
 struct Counter {
     count: i64,
     exit: bool,
 }
 
+// Write state logic for Counter
 impl State<Message> for Counter {
     fn new() -> Self {
         Self {
@@ -17,6 +20,7 @@ impl State<Message> for Counter {
         }
     }
 
+    // Take Messages (defined below) and update the state with them
     fn update(&mut self, event: Message) {
         match event {
             Message::Up => self.count += 1,
@@ -25,21 +29,31 @@ impl State<Message> for Counter {
         }
     }
 
+    // Build a tree of Widgets using the current state
     fn build(&self) -> Option<tidest::render::Widget> {
+        // if we return None, the event loop ends
         if self.exit {
             return None;
         }
 
+        // Build the interface
         let mut layout = col![
             label("Welcome to my counter app! Press Up to increase the number, Down to decrease the number, and q to exit!"),
-            label(self.count)
+            {
+                let mut count = label(self.count);
+                count.style().italic(true);
+                count
+            }
         ];
-        layout.style().set_center(true);
+
+        // Use the Style API to center the text and make it blue
+        layout.style().set_center(true).foreground(Color::Blue);
 
         Some(layout)
     }
 }
 
+// The possible actions the user can take
 #[derive(Clone, Copy, Debug)]
 enum Message {
     Up,
@@ -47,6 +61,7 @@ enum Message {
     Exit,
 }
 
+// Create the messages using Tidest's inputs
 impl Event for Message {
     fn from_input(input: Input) -> Option<Self> {
         match input {
