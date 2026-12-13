@@ -95,8 +95,16 @@ impl Layout {
     }
 
     fn render_label(text: &String, styling: Style, context: RenderContext) -> Render {
+        let mut text = text.clone();
+        let max_width = context.max_width - context.x as u16;
+
+        if width(&text) > max_width as usize {
+            text = wrap(&text, max_width as usize);
+        }
+
+        // centering and offsetting from the left edge
         let offset = if styling.get_center() == Some(true) {
-            let width = super::width(text);
+            let width = super::width(&text);
             (context.max_width - width as u16) / 2
         } else { 0 };
 
@@ -115,4 +123,19 @@ impl Layout {
 
 fn jump_amount(x: u64) -> u64 {
     if x > 1 { x - 1 } else { x }
+}
+
+fn wrap(text: &String, max_width: usize) -> String {
+    let mut new_lines = Vec::new();
+
+    for mut line in text.split('\n') {
+        while line.len() > max_width {
+            let segments = line.split_at(max_width);
+            line = segments.1;
+            new_lines.push(segments.0.to_string());
+        }
+        new_lines.push(line.to_string());
+    }
+
+    new_lines.join("\n")
 }

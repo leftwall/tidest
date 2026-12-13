@@ -1,3 +1,5 @@
+/// A simple counter used to demonstrate basic principles of Tidest's framework
+
 use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, col, render::style::Color};
 
 fn main() {
