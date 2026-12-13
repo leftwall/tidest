@@ -22,6 +22,7 @@ impl State<Message> for Counter {
             Message::Up => self.count += 1,
             Message::Down => self.count -= 1,
             Message::Exit => self.exit = true,
+            Message::Ignore => {}
         }
     }
 
@@ -31,7 +32,7 @@ impl State<Message> for Counter {
         }
 
         let mut layout = col![
-            label("Welcome to my counter app! Press Up to increase the number, Down do decrease the number, and q to exit!"),
+            label("Welcome to my counter app! Press Up to increase the number, Down to decrease the number, and q to exit!"),
             label(self.count)
         ];
         layout.style().set_center(true);
@@ -45,6 +46,7 @@ enum Message {
     Up,
     Down,
     Exit,
+    Ignore,
 }
 
 impl From<Input> for Message {
@@ -53,7 +55,7 @@ impl From<Input> for Message {
             Input::Up => Self::Up,
             Input::Down => Self::Down,
             Input::Character('q') => Self::Exit,
-            _ => unreachable!(),
+            _ => Self::Ignore,
         }
     }
 }
