@@ -10,7 +10,7 @@ pub static RESET: &str = "\x1b[0m";
 pub static HIDE_CURSOR: &str = "\x1b[?25l";
 
 /// ANSI code to show the cursor
-pub static SHOW_CURSOR: &str = "\x1b[?25h]";
+pub static SHOW_CURSOR: &str = "\x1b[?25h";
 
 /// ANSI code to switch to alternate screen buffer
 pub static SWITCH_TO_ALT_BUFFER: &str = "\x1b[?1049h";

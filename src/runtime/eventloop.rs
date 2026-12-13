@@ -50,14 +50,14 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
             let _ = sender.send(());
         }
 
-        print!("{SWITCH_TO_ORIGINAL_BUFFER}");
+        print!("{SWITCH_TO_ORIGINAL_BUFFER}{SHOW_CURSOR}");
         exit_raw_mode();
     }
 
     // return whether to break the loop
     fn render(&self) -> bool {
         if let Some(widget) = self.state.build() {
-            print!("\x1b[H{CLEAR}{}", widget.render(RenderContext::new()).as_str());
+            print!("\x1b[H{CLEAR}{HIDE_CURSOR}{}", widget.render(RenderContext::new()).as_str());
             let _ = stdout().flush();
             false
         } else {
