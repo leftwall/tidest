@@ -60,7 +60,7 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
     fn render(&self) -> bool {
         if let Some(widget) = self.state.build() {
             print!(
-                "\x1b[H{CLEAR}{HIDE_CURSOR}{}",
+                "\x1b[H{CLEAR}{HIDE_CURSOR}{RESET}{}",
                 widget.render(RenderContext::new(), None).as_str()
             );
             let _ = stdout().flush();
