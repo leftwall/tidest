@@ -10,7 +10,7 @@ use super::*;
 /// too run all logic written by the library implementor.
 pub trait State<T>
 where
-    T: event::Event
+    T: event::Event,
 {
     /// Create a new state
     fn new() -> Self;

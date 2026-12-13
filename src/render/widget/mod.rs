@@ -1,12 +1,12 @@
 //! # widget
 //! This module holds the logic for widgets and their layouts.
 
-pub mod helpers;
 pub mod composite;
+pub mod helpers;
 
 pub use helpers::label;
 
-use super::{Style, RenderContext, Render, width};
+use super::{Render, RenderContext, Style, width};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
@@ -74,14 +74,22 @@ impl Layout {
         match self {
             Self::Column(children) => children.push(child),
             Self::Row(children) => children.push(child),
-            _ => eprintln!("WARNING: render::widget::Layout::add_child(): Labels can't have children"),
+            _ => eprintln!(
+                "WARNING: render::widget::Layout::add_child(): Labels can't have children"
+            ),
         }
     }
 
     /// Render this Layout with the given Style and RenderContext
     pub fn render(&self, styling: Style, context: RenderContext) -> Render {
         match self {
-            Self::Label(text) => Render::new(format!("{styling}{}", text.replace('\n', format!("\n\x1b[{}C", jump_amount(context.x)).as_str())), width(text)),
+            Self::Label(text) => Render::new(
+                format!(
+                    "{styling}{}",
+                    text.replace('\n', format!("\n\x1b[{}C", jump_amount(context.x)).as_str())
+                ),
+                width(text),
+            ),
             Self::Row(children) => Self::render_row(children, styling, context),
             Self::Column(children) => Self::render_column(children, styling, context),
         }
@@ -89,9 +97,5 @@ impl Layout {
 }
 
 fn jump_amount(x: u64) -> u64 {
-    if x > 1 {
-        x - 1
-    } else {
-        x
-    }
+    if x > 1 { x - 1 } else { x }
 }

@@ -1,18 +1,18 @@
 //! # runtime
 //! Holds logic to take input, interact with the state, and run an event loop
 
-pub mod input;
-mod eventloop;
 mod channels;
+mod eventloop;
+pub mod input;
 
 use super::state::{State, event::Event};
 
-use std::sync::mpsc::{Sender, Receiver};
+use std::sync::mpsc::{Receiver, Sender};
 
 /// # Runtime<T, U>
 /// Handles all runtime logic, including event handling and event loop.
 pub struct Runtime<T, U>
-where 
+where
     T: State<U>,
     U: Event,
 {

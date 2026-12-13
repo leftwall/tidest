@@ -4,9 +4,9 @@
 use super::*;
 use crate::render::RenderContext;
 use crate::render::style::*;
-use input::{set_stdin_nonblocking, enter_raw_mode, exit_raw_mode};
+use input::{enter_raw_mode, exit_raw_mode, set_stdin_nonblocking};
 
-use std::io::{stdout, Write};
+use std::io::{Write, stdout};
 
 impl<T: State<U>, U: Event> Runtime<T, U> {
     /// Run an event loop
@@ -18,7 +18,9 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
         let mut skip_render = false;
 
         loop {
-            if !skip_render && self.render() { break; }
+            if !skip_render && self.render() {
+                break;
+            }
             skip_render = false;
 
             let mut should_continue = false;
@@ -57,7 +59,10 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
     // return whether to break the loop
     fn render(&self) -> bool {
         if let Some(widget) = self.state.build() {
-            print!("\x1b[H{CLEAR}{HIDE_CURSOR}{}", widget.render(RenderContext::new()).as_str());
+            print!(
+                "\x1b[H{CLEAR}{HIDE_CURSOR}{}",
+                widget.render(RenderContext::new()).as_str()
+            );
             let _ = stdout().flush();
             false
         } else {

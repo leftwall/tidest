@@ -1,7 +1,7 @@
 //! # helpers
 //! Module containing a few macros and functions to help quickly build Widget trees
 
-use super::{Widget, Layout};
+use super::{Layout, Widget};
 
 /// Create a new Widget with the Row Layout
 #[macro_export]

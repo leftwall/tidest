@@ -37,7 +37,9 @@ impl<T: State<U>, U: Event + 'static> Runtime<T, U> {
         let mut height = input::terminal_height();
 
         loop {
-            if receiver.try_recv().is_ok() { break; }
+            if receiver.try_recv().is_ok() {
+                break;
+            }
 
             let local_width = input::terminal_width();
             let local_height = input::terminal_height();

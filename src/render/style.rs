@@ -31,6 +31,7 @@ pub struct Style {
     bold: Option<bool>,
     row_child_pad: u64,
     column_child_pad: u64,
+    center: bool,
 }
 
 impl Default for Style {
@@ -42,6 +43,7 @@ impl Default for Style {
             bold: None,
             row_child_pad: 1, // u64 defaults to 0, so we implement Default manually
             column_child_pad: 0,
+            center: false,
         }
     }
 }

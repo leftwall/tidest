@@ -1,7 +1,7 @@
 //! # Tidest
 
 pub mod render;
-pub mod state;
 pub mod runtime;
+pub mod state;
 
 pub use render::label;

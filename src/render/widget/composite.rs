@@ -1,11 +1,15 @@
 //! # composite
 //! Holds logic for Widgets that hold other Widgets, and thus composite their children
 
-use super::{Style, Layout, Widget, RenderContext, Render};
+use super::{Layout, Render, RenderContext, Style, Widget};
 
 impl Layout {
     /// Render a Vec of children, assuming that they're in a vertical column
-    pub fn render_column(children: &Vec<Widget>, styling: Style, mut context: RenderContext) -> Render {
+    pub fn render_column(
+        children: &Vec<Widget>,
+        styling: Style,
+        mut context: RenderContext,
+    ) -> Render {
         let mut buffer = String::new();
         let mut width = 0;
 
@@ -16,7 +20,15 @@ impl Layout {
                 width = render_width;
             }
 
-            buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
+            buffer.push_str(
+                format!(
+                    "\x1b[{};{}H{styling}{}",
+                    context.y,
+                    context.x,
+                    render.as_str()
+                )
+                .as_str(),
+            );
             context.y += render.height as u64 + styling.column_child_pad();
         }
 
@@ -24,16 +36,29 @@ impl Layout {
     }
 
     /// Render a Vec of children, assuming that they're in a horizontal row
-    pub fn render_row(children: &Vec<Widget>, styling: Style, mut context: RenderContext) -> Render {
+    pub fn render_row(
+        children: &Vec<Widget>,
+        styling: Style,
+        mut context: RenderContext,
+    ) -> Render {
         let mut buffer = String::new();
         let mut width = 0;
+        context.max_width /= children.len() as u16;
 
         for child in children {
             let render = child.render(context);
             let render_width = render.width();
             width += render_width;
 
-            buffer.push_str(format!("\x1b[{};{}H{styling}{}", context.y, context.x, render.as_str()).as_str());
+            buffer.push_str(
+                format!(
+                    "\x1b[{};{}H{styling}{}",
+                    context.y,
+                    context.x,
+                    render.as_str()
+                )
+                .as_str(),
+            );
 
             context.x += render_width as u64 + styling.row_child_pad();
         }

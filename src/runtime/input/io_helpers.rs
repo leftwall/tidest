@@ -15,19 +15,25 @@ unsafe extern "C" {
 /// Set the terminal to raw mode. Don't echo typed characters and send new characters directly to
 /// the program without waiting for the return key.
 pub fn enter_raw_mode() {
-    unsafe { c_enter_raw_mode(); }
+    unsafe {
+        c_enter_raw_mode();
+    }
 }
 
 /// Set the terminal to cooked mode. Echo typed characters and wait until return is pressed before
 /// sending input to the program.
 pub fn exit_raw_mode() {
-    unsafe { c_exit_raw_mode(); }
+    unsafe {
+        c_exit_raw_mode();
+    }
 }
 
 /// Set `stdin` to nonblocking. This makes it not hang when it is read and there are no bytes to
 /// read.
 pub fn set_stdin_nonblocking() {
-    unsafe { c_set_stdin_nonblocking(); }
+    unsafe {
+        c_set_stdin_nonblocking();
+    }
 }
 
 /// Get the number of columns in the terminal

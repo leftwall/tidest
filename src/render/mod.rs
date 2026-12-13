@@ -6,7 +6,7 @@ pub mod widget;
 pub use style::*;
 pub use widget::*;
 
-use super::runtime::input::{terminal_width, terminal_height};
+use super::runtime::input::{terminal_height, terminal_width};
 
 /// # RenderContext
 /// Holds information about the current rendering. Used to coordinate layouts.
@@ -72,7 +72,7 @@ impl Render {
             width,
         }
     }
-    
+
     /// Borrow the text of the render as an &str
     pub fn as_str(&self) -> &str {
         self.text.as_str()

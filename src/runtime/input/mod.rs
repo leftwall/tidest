@@ -4,7 +4,7 @@
 pub mod io_helpers;
 pub use io_helpers::*;
 
-use std::io::{Result as IoResult, Error, Read, stdin};
+use std::io::{Error, Read, Result as IoResult, stdin};
 
 /// # Input
 /// One keystroke.
