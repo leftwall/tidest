@@ -4,7 +4,7 @@
 pub mod composite;
 pub mod helpers;
 
-pub use helpers::label;
+pub use helpers::{label, vertical_pad};
 
 use super::{Render, RenderContext, Style, width};
 

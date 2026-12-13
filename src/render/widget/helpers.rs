@@ -33,3 +33,10 @@ macro_rules! col {
 pub fn label(text: impl ToString) -> Widget {
     Widget::new(Layout::Label(text.to_string()))
 }
+
+/// Create a label with a given number of newlines. Useful for dividing sections.
+pub fn vertical_pad(lines: u16) -> Widget {
+    let mut text = String::new();
+    for _ in 0..lines { text.push('\n'); }
+    label(text)
+}

@@ -1,6 +1,5 @@
-/// A very simple Notes app to demonstrate a more complex UI with Tidest
 
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, col, row, render::style::Color};
+use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -41,15 +40,20 @@ impl State<Message> for App {
 
         let mut layout = col![
             label("Notes! Hit Escape to exit."),
-            label(""),
-            row![
-                label("Type a note: "),
-                label(&self.buffer)
-            ]
+            vertical_pad(1),
+
+            {
+                let mut prompt = row![
+                    label("Type a note: "),
+                    label(&self.buffer)
+                ];
+                prompt.style().foreground(Color::Red).italic(true);
+                prompt
+            }
         ];
 
         for note in &self.notes {
-            layout = layout.add_child(label("")).add_child(label(note));
+            layout = layout.add_child(vertical_pad(1)).add_child(label(note));
         }
 
         Some(layout)
