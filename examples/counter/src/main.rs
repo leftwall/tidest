@@ -22,7 +22,6 @@ impl State<Message> for Counter {
             Message::Up => self.count += 1,
             Message::Down => self.count -= 1,
             Message::Exit => self.exit = true,
-            Message::Ignore => {}
         }
     }
 
@@ -46,18 +45,15 @@ enum Message {
     Up,
     Down,
     Exit,
-    Ignore,
 }
 
-impl From<Input> for Message {
-    fn from(value: Input) -> Self {
-        match value {
-            Input::Up => Self::Up,
-            Input::Down => Self::Down,
-            Input::Character('q') => Self::Exit,
-            _ => Self::Ignore,
+impl Event for Message {
+    fn from_input(input: Input) -> Option<Self> {
+        match input {
+            Input::Up => Some(Self::Up),
+            Input::Down => Some(Self::Down),
+            Input::Character('q') => Some(Self::Exit),
+            _ => None,
         }
     }
 }
-
-impl Event for Message {}
