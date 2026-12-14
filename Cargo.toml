@@ -3,5 +3,17 @@ name = "tidest"
 version = "0.1.0"
 edition = "2024"
 
+[[example]]
+name = "counter"
+path = "examples/counter/src/main.rs"
+
+[[example]]
+name = "notes"
+path = "examples/notes/src/main.rs"
+
+[[example]]
+name = "resize"
+path = "examples/resize/src/main.rs"
+
 [build-dependencies]
 cc = "1.13.0"
