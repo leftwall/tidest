@@ -107,14 +107,14 @@ impl Layout {
             let width = super::width(&text);
             (context.max_width - width as u16) / 2
         } else { 0 };
+        let total_offset = offset + jump_amount(context.x) as u16;
 
-        let mut text = text.clone();
-        text.insert(0, '\n');
+        //text.insert(0, '\n');
 
         Render::new(
             format!(
-                "{styling}{}",
-                text.replace('\n', format!("\n\x1b[{}C", jump_amount(context.x) + offset as u64).split_at(1).1)
+                "\x1b[{total_offset}C{styling}{}",
+                text.replace('\n', format!("\n\x1b[{}C", total_offset).as_str()/*.split_at(1).1*/)
             ),
             width(&text),
         )

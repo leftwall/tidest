@@ -37,6 +37,6 @@ pub fn label(text: impl ToString) -> Widget {
 /// Create a label with a given number of newlines. Useful for dividing sections.
 pub fn vertical_pad(lines: u16) -> Widget {
     let mut text = String::new();
-    for _ in 0..lines { text.push('\n'); }
+    for _ in 0..lines - 1 { text.push('\n'); }
     label(text)
 }
