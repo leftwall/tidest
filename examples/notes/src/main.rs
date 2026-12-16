@@ -1,5 +1,5 @@
 //! A simple note-taking interface to demonstrate dynamically-built layouts
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color};
+use tidest::{state::{event::Event, State, Build}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -33,7 +33,9 @@ impl State<Message> for App {
             }
         }
     }
+}
 
+impl Build for App {
     // Dynamiclly build the interface
     fn build(&self) -> Option<tidest::render::Widget> {
         if self.exit {
