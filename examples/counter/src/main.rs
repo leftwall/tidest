@@ -40,7 +40,8 @@ impl State<Message> for Counter {
 
         // Build the interface
         let mut layout = col![
-            label("Welcome to my counter app! Press Up to increase the number, Down to decrease the number, and q to exit!"),
+            label("Welcome to my counter app!"),
+            label("Press Up to increase the number, Down to decrease the number, and q to exit!"),
             {
                 let mut count = label(self.count);
                 count.style().italic(true);

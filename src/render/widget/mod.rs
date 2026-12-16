@@ -6,7 +6,7 @@ pub mod helpers;
 
 pub use helpers::{label, vertical_pad};
 
-use super::{Render, RenderContext, Style, width};
+use super::{Render, RenderContext, Style, RESET, width};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
@@ -103,21 +103,29 @@ impl Layout {
         }
 
         // centering and offsetting from the left edge
+        // The total offset is from the edge, and the offset is from context.x
         let offset = if styling.get_center() == Some(true) {
             let width = super::width(&text);
             (context.max_width - width as u16) / 2
         } else { 0 };
         let total_offset = offset + jump_amount(context.x) as u16;
 
-        //text.insert(0, '\n');
-
         Render::new(
             format!(
-                "\x1b[{total_offset}C{styling}{}",
-                text.replace('\n', format!("\n\x1b[{}C", total_offset).as_str()/*.split_at(1).1*/)
+                "{}{RESET}{styling}{}",
+                get_offset(offset),
+                text.replace('\n', format!("\n\x1b[{total_offset}C").as_str())
             ),
             width(&text),
         )
+    }
+}
+
+fn get_offset(offset: u16) -> String {
+    if offset == 0 {
+        String::from("")
+    } else {
+        format!("\x1b[{offset}C")
     }
 }
 

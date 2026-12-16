@@ -1,4 +1,4 @@
-
+//! A simple note-taking interface to demonstrate dynamically-built layouts
 use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color};
 
 fn main() {
@@ -22,6 +22,7 @@ impl State<Message> for App {
         }
     }
 
+    // Process user events
     fn update(&mut self, event: Message) {
         match event {
             Message::Exit => self.exit = true,
@@ -33,6 +34,7 @@ impl State<Message> for App {
         }
     }
 
+    // Dynamiclly build the interface
     fn build(&self) -> Option<tidest::render::Widget> {
         if self.exit {
             return None;
@@ -52,6 +54,7 @@ impl State<Message> for App {
             }
         ];
 
+        // Build notes programmatically
         for note in &self.notes {
             layout = layout.add_child(vertical_pad(1)).add_child(label(note));
         }
