@@ -8,6 +8,8 @@ pub use widget::*;
 
 use super::runtime::input::{terminal_height, terminal_width};
 
+use std::fmt::Debug;
+
 /// # RenderContext
 /// Holds information about the current rendering. Used to coordinate layouts.
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -97,3 +99,12 @@ pub fn width(render: &String) -> usize {
 
     width
 }
+
+/// Represents the ability to render something into a Render.
+pub trait Renderable: Debug {
+    /// Render the element into a Render
+    fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render;
+}
+
+/// A prettier alias for Box<dyn Renderable>
+pub type Interface = Box<dyn Renderable>;

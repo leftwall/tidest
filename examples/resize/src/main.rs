@@ -1,6 +1,6 @@
 /// Simple app demonstrating terminal resize detection
 
-use tidest::{state::{event::Event, State, Build}, runtime::{Runtime, input::{Input, terminal_width, terminal_height}}, label, col};
+use tidest::{state::{event::Event, State}, runtime::{Runtime, input::{Input, terminal_width, terminal_height}}, label, col, render::Interface};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -31,10 +31,8 @@ impl State<Message> for ResizeApp {
             Message::Exit => self.exit = true,
         }
     }
-}
 
-impl Build for ResizeApp {
-    fn build(&self) -> Option<tidest::render::Widget> {
+    fn build(&self) -> Option<Interface> {
         if self.exit {
             return None;
         }

@@ -1,6 +1,6 @@
 /// A simple counter used to demonstrate basic principles of Tidest's framework
 
-use tidest::{state::{event::Event, State, Build}, runtime::{Runtime, input::Input}, label, col, render::style::Color};
+use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, col, render::style::Color, render::Interface};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -30,11 +30,9 @@ impl State<Message> for Counter {
             Message::Exit => self.exit = true,
         }
     }
-}
 
-impl Build for Counter {
     // Build a tree of Widgets using the current state
-    fn build(&self) -> Option<tidest::render::Widget> {
+    fn build(&self) -> Option<Interface> {
         // if we return None, the event loop ends
         if self.exit {
             return None;
@@ -54,7 +52,7 @@ impl Build for Counter {
         // Use the Style API to center the text and make it blue
         layout.style().set_center(true).foreground(Color::Blue);
 
-        Some(layout)
+        Some(Box::new(layout))
     }
 }
 
