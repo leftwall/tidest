@@ -23,8 +23,8 @@ pub struct RenderContext {
     /// The maximum width of the widget being rendered.
     pub max_width: u16,
 
-    /// The height of the terminal.
-    pub terminal_height: u16,
+    /// The maximum height of the widget being rendered.
+    pub max_height: u16,
 }
 
 impl RenderContext {
@@ -34,7 +34,7 @@ impl RenderContext {
             x: 1,
             y: 1,
             max_width: terminal_width(),
-            terminal_height: terminal_height(),
+            max_height: terminal_height(),
         }
     }
 }

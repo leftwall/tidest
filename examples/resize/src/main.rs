@@ -27,7 +27,8 @@ impl State<Message> for ResizeApp {
 
     fn update(&mut self, event: Message) {
         match event {
-            Message::Resize => *self = Self::new(),
+            Message::Resize => *self = Self::new(), // initialize a new State to get the width and
+                                                    // height again
             Message::Exit => self.exit = true,
         }
     }
@@ -44,7 +45,7 @@ impl State<Message> for ResizeApp {
         ];
         layout.style().set_center(true);
 
-        Some(layout)
+        Some(Box::new(layout))
     }
 }
 
