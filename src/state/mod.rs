@@ -2,7 +2,6 @@
 //! Holds logic related to a state system.
 
 pub mod event;
-pub mod scrollable;
 
 use super::render::Interface;
 

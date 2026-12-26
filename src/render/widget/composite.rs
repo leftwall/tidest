@@ -22,7 +22,7 @@ impl Layout {
 
             buffer.push_str(
                 format!(
-                    "\x1b[{};{}H{styling}{}",
+                    "\x1b[{};{}H{styling}{}\n",
                     context.y,
                     context.x,
                     render.as_str()
@@ -30,7 +30,12 @@ impl Layout {
                 .as_str(),
             );
             context.y += render.height as u64 + styling.column_child_pad();
-            context.max_height -= render.height as u16;
+
+            if render.height as u16 > context.max_height {
+                context.max_height = 0;
+            } else {
+                context.max_height -= render.height as u16;
+            }
         }
 
         Render::new(buffer, width)

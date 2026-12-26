@@ -1,5 +1,5 @@
 //! A simple note-taking interface to demonstrate dynamically-built layouts
-use tidest::{state::{event::Event, State, scrollable::VerticalScroll}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color, render::{Interface, Widget, Renderable}};
+use tidest::{state::{event::Event, State}, runtime::{Runtime, input::{Input, terminal_height}}, label, vertical_pad, col, row, render::style::Color, render::{Interface, VerticalScroll}};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -8,19 +8,21 @@ fn main() {
 
 // Store the state of the notes app, including the notes we've written
 struct App {
-    notes: VerticalScroll<Widget>,
+    notes: Vec<String>,
     note_number: u64,
     buffer: String,
     exit: bool,
+    note_view_line: usize,
 }
 
 impl State<Message> for App {
     fn new() -> Self {
         Self {
-            notes: VerticalScroll::new(col![]),
+            notes: Vec::new(),
             note_number: 1,
             buffer: String::new(),
             exit: false,
+            note_view_line: 0,
         }
     }
 
@@ -30,12 +32,18 @@ impl State<Message> for App {
             Message::Exit => self.exit = true,
             Message::Type(input) => self.type_character(input),
             Message::Enter => {
-                self.notes.child().add_child(label(format!("{}. {}", self.note_number, self.buffer)));
+                self.notes.push(format!("{}. {}", self.note_number, self.buffer));
                 self.buffer.clear();
                 self.note_number += 1;
             }
-            Message::Up => self.notes.scroll_up(1),
-            Message::Down => self.notes.scroll_down(1),
+            Message::Up => if self.note_view_line > 0 { self.note_view_line -= 1; panic!("went up") }
+            Message::Down => {
+                self.note_view_line += 1;
+                let height = terminal_height() as usize;
+                if self.notes.len() >= height && self.note_view_line > self.notes.len() - terminal_height() as usize {
+                    self.note_view_line = self.notes.len() - 1;
+                }
+            }
         }
     }
 
@@ -49,6 +57,7 @@ impl State<Message> for App {
             label("Notes! Hit Escape to exit."),
             vertical_pad(1),
 
+            // build the typing prompt
             {
                 let mut prompt = row![
                     label("Type a note: "),
@@ -59,7 +68,17 @@ impl State<Message> for App {
             },
 
             vertical_pad(1),
-            self.notes.handle()
+
+            // build the scrolling view the notes are seen in
+            {
+                let mut notes_view = col![];
+
+                for note in &self.notes {
+                    notes_view.add_child(label(note));
+                }
+
+                VerticalScroll::new(notes_view, self.note_view_line)
+            }
         ]))
     }
 }

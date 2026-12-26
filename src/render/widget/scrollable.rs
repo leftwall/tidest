@@ -20,16 +20,23 @@ where T: Renderable
         let child_render = self.child.render(context, parent_style).as_str().to_string();
         let child_lines = child_render.split('\n').into_iter().collect::<Vec<_>>();
         let mut last_row = self.first_row + context.max_height as usize;
+        last_row -= 1;
         let mut first_row = self.first_row;
         let child_len = child_lines.len();
 
         // keep the indices inside the lines
         if first_row >= child_len {
-            first_row = child_len - 2;
+            first_row = if child_len >= 2 {
+                child_len - 2
+            } else {
+                0
+            };
         }
         if last_row >= child_len {
+            first_row = if child_len >= context.max_height as usize { child_len - context.max_height as usize } else { 0 };
             last_row = child_len - 1;
         }
+        //return Render::from(format!("first_row is {first_row} and last_row is {last_row}. context.max_height is {}. child_len is {child_len}", context.max_height));
 
         // cut out the lines decided by self.first_row and last_row
         let cutout = &child_lines[first_row..last_row];
@@ -42,16 +49,16 @@ where T: Renderable
         // Remove trailing newline
         text.pop();
 
-        Render::from(text)
+        Render::new(text, cutout.len())
     }
 }
 
 impl<T> VerticalScroll<T> where T: Renderable {
-    /// Create a new VerticalScroll
-    pub fn new(child: T) -> Self {
+    /// Create a new VerticalScroll, with the top line being the given 0-indexed row number
+    pub fn new(child: T, row: usize) -> Self {
         Self {
             child,
-            first_row: 0,
+            first_row: row,
         }
     }
 
