@@ -1,12 +1,12 @@
 //! # composite
 //! Holds logic for Widgets that hold other Widgets, and thus composite their children
 
-use super::{Layout, Render, RenderContext, Style, Widget};
+use super::{Layout, Render, RenderContext, Style, Renderable};
 
 impl Layout {
     /// Render a Vec of children, assuming that they're in a vertical column
     pub fn render_column(
-        children: &Vec<Widget>,
+        children: &Vec<Box<dyn Renderable>>,
         styling: Style,
         mut context: RenderContext,
     ) -> Render {
@@ -30,6 +30,7 @@ impl Layout {
                 .as_str(),
             );
             context.y += render.height as u64 + styling.column_child_pad();
+            context.max_height -= render.height as u16;
         }
 
         Render::new(buffer, width)
@@ -37,7 +38,7 @@ impl Layout {
 
     /// Render a Vec of children, assuming that they're in a horizontal row
     pub fn render_row(
-        children: &Vec<Widget>,
+        children: &Vec<Box<dyn Renderable>>,
         styling: Style,
         mut context: RenderContext,
     ) -> Render {

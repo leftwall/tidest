@@ -6,15 +6,27 @@ pub mod helpers;
 
 pub use helpers::{label, vertical_pad};
 
-use super::{Render, RenderContext, Style, RESET, width};
+use super::{Render, Renderable, RenderContext, Style, RESET, width};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
 /// See `Layout` for rendering.
-#[derive(Clone, Debug, Hash, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct Widget {
     styling: Style,
     layout: Layout,
+}
+
+impl Renderable for Widget {
+    /// Render this Widget into a String
+    fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render {
+        let style = if let Some(style) = parent_style {
+            self.styling.fall_back_to(style)
+        } else {
+            self.styling
+        };
+        self.layout.render(style, context)
+    }
 }
 
 impl Widget {
@@ -32,34 +44,25 @@ impl Widget {
     }
 
     /// Add another widget to this widget as a child. Return self
-    pub fn add_child(mut self, child: Self) -> Self {
+    pub fn add_child<T>(mut self, child: T) -> Self
+    where T: Renderable + 'static{
         self.layout.add_child(child);
         self
-    }
-
-    /// Render this Widget into a String
-    pub fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render {
-        let style = if let Some(style) = parent_style {
-            self.styling.fall_back_to(style)
-        } else {
-            self.styling
-        };
-        self.layout.render(style, context)
     }
 }
 
 /// # Layout
 /// Controls how a Widget renders, and contains the 3 main types of Widgets.
-#[derive(Clone, Debug, Hash, PartialEq, Eq)]
+#[derive(Debug)]
 pub enum Layout {
     /// The simplest layout. Just a piece of text, with styling provided by the Widget object.
     Label(String),
 
     /// A compositing layout that holds an unknown number of children and renders into a column.
-    Column(Vec<Widget>),
+    Column(Vec<Box<dyn Renderable>>),
 
     /// A compositing layout that holds an unknown number of children and renders into a row.
-    Row(Vec<Widget>),
+    Row(Vec<Box<dyn Renderable>>),
 }
 
 impl Layout {
@@ -75,10 +78,11 @@ impl Layout {
 
     /// Add another widget to this Layout as a child. If this Layout is a Label, print a warning to
     /// stderr
-    pub fn add_child(&mut self, child: Widget) {
+    pub fn add_child<T>(&mut self, child: T)
+    where T: Renderable + 'static{
         match self {
-            Self::Column(children) => children.push(child),
-            Self::Row(children) => children.push(child),
+            Self::Column(children) => children.push(Box::new(child)),
+            Self::Row(children) => children.push(Box::new(child)),
             _ => eprintln!(
                 "WARNING: render::widget::Layout::add_child(): Labels can't have children"
             ),

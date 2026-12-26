@@ -1,6 +1,6 @@
 /// Simple app demonstrating terminal resize detection
 
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::{Input, terminal_width, terminal_height}}, label, col, row, render::style::Color};
+use tidest::{state::{event::Event, State}, runtime::{Runtime, input::{Input, terminal_width, terminal_height}}, label, col, render::Interface};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -27,12 +27,13 @@ impl State<Message> for ResizeApp {
 
     fn update(&mut self, event: Message) {
         match event {
-            Message::Resize => *self = Self::new(),
+            Message::Resize => *self = Self::new(), // initialize a new State to get the width and
+                                                    // height again
             Message::Exit => self.exit = true,
         }
     }
 
-    fn build(&self) -> Option<tidest::render::Widget> {
+    fn build(&self) -> Option<Interface> {
         if self.exit {
             return None;
         }
@@ -44,7 +45,7 @@ impl State<Message> for ResizeApp {
         ];
         layout.style().set_center(true);
 
-        Some(layout)
+        Some(Box::new(layout))
     }
 }
 

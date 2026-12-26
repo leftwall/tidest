@@ -3,12 +3,12 @@
 
 pub mod event;
 
-use super::*;
+use super::render::Interface;
 
 /// # State
 /// State is used for capabilities that all state systems should have. It is used by the runtime
 /// too run all logic written by the library implementor.
-pub trait State<T>
+pub trait State<T>:
 where
     T: event::Event,
 {
@@ -18,7 +18,7 @@ where
     /// Update the state with an event
     fn update(&mut self, event: T);
 
-    /// Convert the State into a tree of Widgets that can be rendered.
+    /// Convert self into a tree of Widgets that can be rendered.
     /// If None is returned, the program exits
-    fn build(&self) -> Option<render::Widget>;
+    fn build(&self) -> Option<Interface>;
 }
