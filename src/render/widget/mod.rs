@@ -44,10 +44,9 @@ impl Widget {
     }
 
     /// Add another widget to this widget as a child. Return self
-    pub fn add_child<T>(mut self, child: T) -> Self
-    where T: Renderable + 'static{
-        self.layout.add_child(child);
-        self
+    pub fn add_child<'a, T>(&'a mut self, child: T)
+    where T: Renderable + 'static {
+        self.layout.add_child(Box::new(child));
     }
 }
 
@@ -78,11 +77,11 @@ impl Layout {
 
     /// Add another widget to this Layout as a child. If this Layout is a Label, print a warning to
     /// stderr
-    pub fn add_child<T>(&mut self, child: T)
-    where T: Renderable + 'static{
+    pub fn add_child<T>(&mut self, child: Box<T>)
+    where T: Renderable + 'static {
         match self {
-            Self::Column(children) => children.push(Box::new(child)),
-            Self::Row(children) => children.push(Box::new(child)),
+            Self::Column(children) => children.push(child),
+            Self::Row(children) => children.push(child),
             _ => eprintln!(
                 "WARNING: render::widget::Layout::add_child(): Labels can't have children"
             ),
@@ -150,4 +149,22 @@ fn wrap(text: &String, max_width: usize) -> String {
     }
 
     new_lines.join("\n")
+}
+
+/// Store a reference to a stateful element and wrap its rendering. Used to be able to own
+/// non-cloneable elements.
+#[derive(Debug)]
+pub struct ElementHandle<'a>(&'a dyn Renderable);
+
+impl<'a> Renderable for ElementHandle<'a> {
+    fn render(&self, context: RenderContext, parent_style: Option<crate::render::Style>) -> Render {
+        self.0.render(context, parent_style)
+    }
+}
+
+impl<'a> ElementHandle<'a> {
+    /// Create a new ElementHandle to the given element
+    pub fn new(element: &'a dyn Renderable) -> Self {
+        Self(element)
+    }
 }

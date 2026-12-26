@@ -104,6 +104,11 @@ pub fn width(render: &String) -> usize {
 pub trait Renderable: Debug {
     /// Render the element into a Render
     fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render;
+
+    /// Create an ElementHandle using this element
+    fn handle<'a>(&'a self) -> ElementHandle<'a> where Self: Sized {
+        ElementHandle::new(self)
+    }
 }
 
 /// A prettier alias for Box<dyn Renderable>
