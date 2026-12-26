@@ -1,5 +1,5 @@
 //! A simple note-taking interface to demonstrate dynamically-built layouts
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color, render::Interface};
+use tidest::{state::{event::Event, State, scrollable::VerticalScroll}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color, render::{Interface, Widget, Renderable}};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -8,7 +8,8 @@ fn main() {
 
 // Store the state of the notes app, including the notes we've written
 struct App {
-    notes: Vec<String>,
+    notes: VerticalScroll<Widget>,
+    note_number: u64,
     buffer: String,
     exit: bool,
 }
@@ -16,7 +17,8 @@ struct App {
 impl State<Message> for App {
     fn new() -> Self {
         Self {
-            notes: Vec::new(),
+            notes: VerticalScroll::new(col![]),
+            note_number: 1,
             buffer: String::new(),
             exit: false,
         }
@@ -28,9 +30,12 @@ impl State<Message> for App {
             Message::Exit => self.exit = true,
             Message::Type(input) => self.type_character(input),
             Message::Enter => {
-                self.notes.push(format!("{}. {}", self.notes.len() + 1, self.buffer));
+                self.notes.child().add_child(label(format!("{}. {}", self.note_number, self.buffer)));
                 self.buffer.clear();
+                self.note_number += 1;
             }
+            Message::Up => self.notes.scroll_up(1),
+            Message::Down => self.notes.scroll_down(1),
         }
     }
 
@@ -40,7 +45,7 @@ impl State<Message> for App {
             return None;
         }
 
-        let mut layout = col![
+        Some(Box::new(col![
             label("Notes! Hit Escape to exit."),
             vertical_pad(1),
 
@@ -51,15 +56,11 @@ impl State<Message> for App {
                 ];
                 prompt.style().foreground(Color::Red).italic(true);
                 prompt
-            }
-        ];
+            },
 
-        // Build notes programmatically
-        for note in &self.notes {
-            layout = layout.add_child(vertical_pad(1)).add_child(label(note));
-        }
-
-        Some(Box::new(layout))
+            vertical_pad(1),
+            self.notes.handle()
+        ]))
     }
 }
 
@@ -77,6 +78,8 @@ impl App {
 #[derive(Debug, Clone)]
 enum Message {
     Type(Input),
+    Up,
+    Down,
     Enter,
     Exit,
 }
@@ -85,9 +88,11 @@ enum Message {
 impl Event for Message {
     fn from_input(input: Input) -> Option<Self> {
         match input {
-            Input::Up | Input::Down | Input::Left | Input::Right => None,
+            Input::Left | Input::Right => None,
             Input::Escape => Some(Self::Exit),
             Input::Return => Some(Self::Enter),
+            Input::Up => Some(Self::Up),
+            Input::Down => Some(Self::Down),
             _ => Some(Self::Type(input))
         }
     }
