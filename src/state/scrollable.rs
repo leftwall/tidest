@@ -61,7 +61,7 @@ pub struct VerticalScrollText<T: Renderable>{
 impl<T> Renderable for VerticalScrollText<T>
 where T: Renderable
 {
-    fn render(&self, context: RenderContext, parent_style: Option<crate::render::Style>) -> Render {
+    fn render(&mut self, context: RenderContext, parent_style: Option<crate::render::Style>) -> Render {
         // get the lines of the child's render
         let child_render = self.child.borrow_mut().render(context, parent_style);
         let child_render = child_render.as_str().to_string();
@@ -81,6 +81,8 @@ where T: Renderable
         }
         if last_row >= child_len {
             first_row = if child_len >= context.max_height as usize { child_len - context.max_height as usize } else { 0 };
+            self.first_row = first_row; // if you can't render below, remember for the next frame.
+                                        // The scroll will stay in place until moved again.
             last_row = child_len - 1;
         }
 

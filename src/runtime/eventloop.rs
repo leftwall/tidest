@@ -58,7 +58,7 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
 
     // return whether to break the loop
     fn render(&self) -> bool {
-        if let Some(widget) = self.state.build() {
+        if let Some(mut widget) = self.state.build() {
             print!(
                 "\x1b[H{CLEAR}{HIDE_CURSOR}{RESET}{}",
                 widget.render(RenderContext::new(), None).as_str()

@@ -89,7 +89,7 @@ impl Layout {
     }
 
     /// Render this Layout with the given Style and RenderContext
-    pub fn render(&self, styling: Style, context: RenderContext) -> Render {
+    pub fn render(&mut self, styling: Style, context: RenderContext) -> Render {
         match self {
             Self::Label(text) => Self::render_label(text, styling, context),
             Self::Row(children) => Self::render_row(children, styling, context),

@@ -6,7 +6,7 @@ use super::{Layout, Render, RenderContext, Style, Renderable};
 impl Layout {
     /// Render a Vec of children, assuming that they're in a vertical column
     pub fn render_column(
-        children: &Vec<Box<dyn Renderable>>,
+        children: &mut Vec<Box<dyn Renderable>>,
         styling: Style,
         mut context: RenderContext,
     ) -> Render {
@@ -43,7 +43,7 @@ impl Layout {
 
     /// Render a Vec of children, assuming that they're in a horizontal row
     pub fn render_row(
-        children: &Vec<Box<dyn Renderable>>,
+        children: &mut Vec<Box<dyn Renderable>>,
         styling: Style,
         mut context: RenderContext,
     ) -> Render {
