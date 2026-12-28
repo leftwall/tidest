@@ -3,10 +3,8 @@
 
 pub mod composite;
 pub mod helpers;
-pub mod scrollable;
 
 pub use helpers::{label, vertical_pad};
-pub use scrollable::VerticalScroll;
 
 use super::{Render, Renderable, RenderContext, Style, RESET, width};
 

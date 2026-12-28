@@ -2,8 +2,10 @@
 //! Holds logic related to a state system.
 
 pub mod event;
+pub mod scrollable;
 
 use super::render::Interface;
+pub use scrollable::VerticalScroll;
 
 /// # State
 /// State is used for capabilities that all state systems should have. It is used by the runtime
