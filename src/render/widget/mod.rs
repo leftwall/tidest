@@ -19,7 +19,7 @@ pub struct Widget {
 
 impl Renderable for Widget {
     /// Render this Widget into a String
-    fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render {
+    fn render(&mut self, context: RenderContext, parent_style: Option<Style>) -> Render {
         let style = if let Some(style) = parent_style {
             self.styling.fall_back_to(style)
         } else {
@@ -149,22 +149,4 @@ fn wrap(text: &String, max_width: usize) -> String {
     }
 
     new_lines.join("\n")
-}
-
-/// Store a reference to a stateful element and wrap its rendering. Used to be able to own
-/// non-cloneable elements.
-#[derive(Debug)]
-pub struct ElementHandle<'a>(&'a dyn Renderable);
-
-impl<'a> Renderable for ElementHandle<'a> {
-    fn render(&self, context: RenderContext, parent_style: Option<crate::render::Style>) -> Render {
-        self.0.render(context, parent_style)
-    }
-}
-
-impl<'a> ElementHandle<'a> {
-    /// Create a new ElementHandle to the given element
-    pub fn new(element: &'a dyn Renderable) -> Self {
-        Self(element)
-    }
 }

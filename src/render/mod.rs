@@ -103,12 +103,7 @@ pub fn width(render: &String) -> usize {
 /// Represents the ability to render something into a Render.
 pub trait Renderable: Debug {
     /// Render the element into a Render
-    fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render;
-
-    /// Create an ElementHandle using this element
-    fn handle<'a>(&'a self) -> ElementHandle<'a> where Self: Sized {
-        ElementHandle::new(self)
-    }
+    fn render(&mut self, context: RenderContext, parent_style: Option<Style>) -> Render;
 }
 
 /// A prettier alias for Box<dyn Renderable>
