@@ -30,7 +30,7 @@ impl State<Message> for App {
             Message::Exit => self.exit = true,
             Message::Type(input) => self.type_character(input),
             Message::Enter => {
-                self.notes.child().add_child(label(format!("{}. {}", self.note_number, self.buffer)));
+                self.notes.child().borrow_mut().add_child(label(format!("{}. {}", self.note_number, self.buffer)));
                 self.buffer.clear();
                 self.note_number += 1;
             }
