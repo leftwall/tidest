@@ -17,7 +17,8 @@ struct App {
 impl State<Message> for App {
     fn new() -> Self {
         Self {
-            notes: VerticalScroll::new(col![], 0),
+            notes: VerticalScroll::new(col![], 0), // create a new scrollable view holding an empty
+                                                   // column
             note_number: 1,
             buffer: String::new(),
             exit: false,
@@ -39,7 +40,7 @@ impl State<Message> for App {
         }
     }
 
-    // Dynamiclly build the interface
+    // Dynamically build the interface
     fn build(&self) -> Option<Interface> {
         if self.exit {
             return None;
@@ -59,14 +60,15 @@ impl State<Message> for App {
                 prompt
             },
 
-            vertical_pad(1),
+            //vertical_pad(1),
 
-            self.notes.text()
+            self.notes.text() // get an owned handle to the scrolling view that can be rendered
         ]))
     }
 }
 
 impl App {
+    // process typed input (called by State::update())
     fn type_character(&mut self, input: Input) {
         match input {
             Input::Character(c) => self.buffer.push(c),

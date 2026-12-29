@@ -6,7 +6,7 @@ use crate::render::{Renderable, RenderContext, Render};
 use std::rc::Rc;
 use std::cell::RefCell;
 
-/// Vertically scrollable view. Doesn't have styling.
+/// Vertically scrollable view. Doesn't have its own styling.
 #[derive(Debug)]
 pub struct VerticalScroll<T>
 where T: Renderable
@@ -52,6 +52,7 @@ impl<T> VerticalScroll<T> where T: Renderable {
     }
 }
 
+/// Private inner type for VerticalScroll
 #[derive(Debug)]
 struct ScrollingView<T>
 where T: Renderable
@@ -64,7 +65,8 @@ where T: Renderable
 /// VerticalScroll::text() method to avoid lifetime errors.
 #[derive(Clone, Debug)]
 pub struct VerticalScrollText<T: Renderable>{
-    inner: Rc<RefCell<ScrollingView<T>>>,
+    inner: Rc<RefCell<ScrollingView<T>>>, // Hold a safe reference to the VerticalScroll's inner
+                                          // type
 }
 
 // Where the scroll is actually rendered
