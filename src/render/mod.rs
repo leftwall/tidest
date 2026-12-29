@@ -18,7 +18,7 @@ pub struct RenderContext {
     pub x: u64,
 
     /// The current Y position that the next Widget will be rendered at.
-    pub y: u64,
+    pub y: i64,
 
     /// The maximum width of the widget being rendered.
     pub max_width: u16,
@@ -103,7 +103,7 @@ pub fn width(render: &String) -> usize {
 /// Represents the ability to render something into a Render.
 pub trait Renderable: Debug {
     /// Render the element into a Render
-    fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render;
+    fn render(&mut self, context: RenderContext, parent_style: Option<Style>) -> Render;
 }
 
 /// A prettier alias for Box<dyn Renderable>

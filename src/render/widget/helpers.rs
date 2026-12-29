@@ -8,10 +8,11 @@ use super::{Layout, Widget};
 macro_rules! row {
     ( $( $x:expr ),* ) => {
         {
-            tidest::render::Widget::new(tidest::render::Layout::new_row())
+            let mut widget = tidest::render::Widget::new(tidest::render::Layout::new_row());
             $(
-                .add_child($x)
+                widget.add_child($x);
             )*
+            widget
         }
     }
 }
@@ -21,10 +22,11 @@ macro_rules! row {
 macro_rules! col {
     ( $( $x:expr ),* ) => {
         {
-            tidest::render::Widget::new(tidest::render::Layout::new_column())
+            let mut widget = tidest::render::Widget::new(tidest::render::Layout::new_column());
             $(
-                .add_child($x)
+                widget.add_child($x);
             )*
+            widget
         }
     }
 }

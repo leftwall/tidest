@@ -6,7 +6,7 @@ use super::{Layout, Render, RenderContext, Style, Renderable};
 impl Layout {
     /// Render a Vec of children, assuming that they're in a vertical column
     pub fn render_column(
-        children: &Vec<Box<dyn Renderable>>,
+        children: &mut Vec<Box<dyn Renderable>>,
         styling: Style,
         mut context: RenderContext,
     ) -> Render {
@@ -22,15 +22,20 @@ impl Layout {
 
             buffer.push_str(
                 format!(
-                    "\x1b[{};{}H{styling}{}",
+                    "\x1b[{};{}H{styling}{}\n",
                     context.y,
                     context.x,
                     render.as_str()
                 )
                 .as_str(),
             );
-            context.y += render.height as u64 + styling.column_child_pad();
-            context.max_height -= render.height as u16;
+            context.y += render.height as i64 + styling.column_child_pad();
+
+            if render.height as u16 > context.max_height {
+                context.max_height = 0;
+            } else {
+                context.max_height -= render.height as u16;
+            }
         }
 
         Render::new(buffer, width)
@@ -38,7 +43,7 @@ impl Layout {
 
     /// Render a Vec of children, assuming that they're in a horizontal row
     pub fn render_row(
-        children: &Vec<Box<dyn Renderable>>,
+        children: &mut Vec<Box<dyn Renderable>>,
         styling: Style,
         mut context: RenderContext,
     ) -> Render {
@@ -61,7 +66,7 @@ impl Layout {
                 .as_str(),
             );
 
-            context.x += render_width as u64 + styling.row_child_pad();
+            context.x += render_width as u64 + styling.row_child_pad() as u64;
         }
 
         Render::new(buffer, width)

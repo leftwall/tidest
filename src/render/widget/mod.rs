@@ -19,7 +19,7 @@ pub struct Widget {
 
 impl Renderable for Widget {
     /// Render this Widget into a String
-    fn render(&self, context: RenderContext, parent_style: Option<Style>) -> Render {
+    fn render(&mut self, context: RenderContext, parent_style: Option<Style>) -> Render {
         let style = if let Some(style) = parent_style {
             self.styling.fall_back_to(style)
         } else {
@@ -44,10 +44,9 @@ impl Widget {
     }
 
     /// Add another widget to this widget as a child. Return self
-    pub fn add_child<T>(mut self, child: T) -> Self
-    where T: Renderable + 'static{
-        self.layout.add_child(child);
-        self
+    pub fn add_child<'a, T>(&'a mut self, child: T)
+    where T: Renderable + 'static {
+        self.layout.add_child(Box::new(child));
     }
 }
 
@@ -78,11 +77,11 @@ impl Layout {
 
     /// Add another widget to this Layout as a child. If this Layout is a Label, print a warning to
     /// stderr
-    pub fn add_child<T>(&mut self, child: T)
-    where T: Renderable + 'static{
+    pub fn add_child<T>(&mut self, child: Box<T>)
+    where T: Renderable + 'static {
         match self {
-            Self::Column(children) => children.push(Box::new(child)),
-            Self::Row(children) => children.push(Box::new(child)),
+            Self::Column(children) => children.push(child),
+            Self::Row(children) => children.push(child),
             _ => eprintln!(
                 "WARNING: render::widget::Layout::add_child(): Labels can't have children"
             ),
@@ -90,7 +89,7 @@ impl Layout {
     }
 
     /// Render this Layout with the given Style and RenderContext
-    pub fn render(&self, styling: Style, context: RenderContext) -> Render {
+    pub fn render(&mut self, styling: Style, context: RenderContext) -> Render {
         match self {
             Self::Label(text) => Self::render_label(text, styling, context),
             Self::Row(children) => Self::render_row(children, styling, context),

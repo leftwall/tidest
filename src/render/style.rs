@@ -29,8 +29,8 @@ pub struct Style {
     background: Option<Color>,
     italic: Option<bool>,
     bold: Option<bool>,
-    row_child_pad: u64,
-    column_child_pad: u64,
+    row_child_pad: i64,
+    column_child_pad: i64,
     center: Option<bool>,
 }
 
@@ -41,7 +41,7 @@ impl Default for Style {
             background: None,
             italic: None,
             bold: None,
-            row_child_pad: 1, // u64 defaults to 0, so we implement Default manually
+            row_child_pad: 1, // i64 defaults to 0, so we implement Default manually
             column_child_pad: 0,
             center: None,
         }
@@ -107,23 +107,23 @@ impl Style {
     }
 
     /// Get the number of characters of padding between child Widgets in a Row
-    pub fn row_child_pad(&self) -> u64 {
+    pub fn row_child_pad(&self) -> i64 {
         self.row_child_pad
     }
 
     /// Get the number of lines of padding between child Widgets in a Column
-    pub fn column_child_pad(&self) -> u64 {
+    pub fn column_child_pad(&self) -> i64 {
         self.column_child_pad
     }
 
     /// Set the number of characters of padding between child Widgets in a Row
-    pub fn set_row_child_pad(&mut self, pad: u64) -> &mut Self {
+    pub fn set_row_child_pad(&mut self, pad: i64) -> &mut Self {
         self.row_child_pad = pad;
         self
     }
 
     /// Set the number of characters of padding between child Widgets in a column
-    pub fn set_column_child_pad(&mut self, pad: u64) -> &mut Self {
+    pub fn set_column_child_pad(&mut self, pad: i64) -> &mut Self {
         self.column_child_pad = pad;
         self
     }
