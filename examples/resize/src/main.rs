@@ -1,6 +1,13 @@
 /// Simple app demonstrating terminal resize detection
-
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::{Input, terminal_width, terminal_height}}, label, col, render::Interface};
+use tidest::{
+    col, label,
+    render::Interface,
+    runtime::{
+        Runtime,
+        input::{Input, terminal_height, terminal_width},
+    },
+    state::{State, event::Event},
+};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -28,7 +35,7 @@ impl State<Message> for ResizeApp {
     fn update(&mut self, event: Message) {
         match event {
             Message::Resize => *self = Self::new(), // initialize a new State to get the width and
-                                                    // height again
+            // height again
             Message::Exit => self.exit = true,
         }
     }
@@ -41,7 +48,10 @@ impl State<Message> for ResizeApp {
         let mut layout = col![
             label("This app automatically resizes!"),
             label("This text should stay centered when you resize the terminal!"),
-            label(format!("The terminal is currently {} characters wide and {} characters tall.", self.width, self.height))
+            label(format!(
+                "The terminal is currently {} characters wide and {} characters tall.",
+                self.width, self.height
+            ))
         ];
         layout.style().set_center(true);
 

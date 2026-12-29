@@ -10,7 +10,7 @@ pub use scrollable::VerticalScroll;
 /// # State
 /// State is used for capabilities that all state systems should have. It is used by the runtime
 /// too run all logic written by the library implementor.
-pub trait State<T>:
+pub trait State<T>
 where
     T: event::Event,
 {

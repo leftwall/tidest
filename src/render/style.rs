@@ -131,11 +131,31 @@ impl Style {
     /// Create a new Style with this one's values, but using other's values where self's are None
     pub fn fall_back_to(&self, other: Self) -> Self {
         Self {
-            foreground: if self.foreground.is_some() { self.foreground } else { other.foreground },
-            background: if self.background.is_some() { self.background } else { other.background },
-            bold: if self.bold.is_some() { self.bold } else { other.bold },
-            italic: if self.italic.is_some() { self.italic } else { other.italic },
-            center: if self.center.is_some() { self.center } else { other.center },
+            foreground: if self.foreground.is_some() {
+                self.foreground
+            } else {
+                other.foreground
+            },
+            background: if self.background.is_some() {
+                self.background
+            } else {
+                other.background
+            },
+            bold: if self.bold.is_some() {
+                self.bold
+            } else {
+                other.bold
+            },
+            italic: if self.italic.is_some() {
+                self.italic
+            } else {
+                other.italic
+            },
+            center: if self.center.is_some() {
+                self.center
+            } else {
+                other.center
+            },
             ..*self
         }
     }

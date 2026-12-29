@@ -1,7 +1,7 @@
 //! # composite
 //! Holds logic for Widgets that hold other Widgets, and thus composite their children
 
-use super::{Layout, Render, RenderContext, Style, Renderable};
+use super::{Layout, Render, RenderContext, Renderable, Style};
 
 impl Layout {
     /// Render a Vec of children, assuming that they're in a vertical column

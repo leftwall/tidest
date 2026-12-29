@@ -6,7 +6,7 @@ pub mod helpers;
 
 pub use helpers::{label, vertical_pad};
 
-use super::{Render, Renderable, RenderContext, Style, RESET, width};
+use super::{RESET, Render, RenderContext, Renderable, Style, width};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
@@ -45,7 +45,9 @@ impl Widget {
 
     /// Add another widget to this widget as a child. Return self
     pub fn add_child<'a, T>(&'a mut self, child: T)
-    where T: Renderable + 'static {
+    where
+        T: Renderable + 'static,
+    {
         self.layout.add_child(Box::new(child));
     }
 }
@@ -78,7 +80,9 @@ impl Layout {
     /// Add another widget to this Layout as a child. If this Layout is a Label, print a warning to
     /// stderr
     pub fn add_child<T>(&mut self, child: Box<T>)
-    where T: Renderable + 'static {
+    where
+        T: Renderable + 'static,
+    {
         match self {
             Self::Column(children) => children.push(child),
             Self::Row(children) => children.push(child),
@@ -110,7 +114,9 @@ impl Layout {
         let offset = if styling.get_center() == Some(true) {
             let width = super::width(&text);
             (context.max_width - width as u16) / 2
-        } else { 0 };
+        } else {
+            0
+        };
         let total_offset = offset + jump_amount(context.x) as u16;
 
         Render::new(

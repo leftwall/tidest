@@ -41,7 +41,9 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
             }
 
             // get input
-            if let Ok(input) = input::Input::get() && let Some(event) = U::from_input(input) {
+            if let Ok(input) = input::Input::get()
+                && let Some(event) = U::from_input(input)
+            {
                 self.state.update(event);
             } else {
                 skip_render = true;

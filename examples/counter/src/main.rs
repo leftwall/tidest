@@ -1,6 +1,11 @@
 /// A simple counter used to demonstrate basic principles of Tidest's framework
-
-use tidest::{state::{event::Event, State}, runtime::{Runtime, input::Input}, label, col, render::style::Color, render::Interface};
+use tidest::{
+    col, label,
+    render::Interface,
+    render::style::Color,
+    runtime::{Runtime, input::Input},
+    state::{State, event::Event},
+};
 
 fn main() {
     // Run an event loop using Tidest's Runtime

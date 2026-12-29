@@ -1,5 +1,13 @@
 //! A simple note-taking interface to demonstrate dynamically-built layouts
-use tidest::{state::{event::Event, State, VerticalScroll}, runtime::{Runtime, input::Input}, label, vertical_pad, col, row, render::style::Color, render::{Interface, Widget}};
+use tidest::{
+    col, label,
+    render::style::Color,
+    render::{Interface, Widget},
+    row,
+    runtime::{Runtime, input::Input},
+    state::{State, VerticalScroll, event::Event},
+    vertical_pad,
+};
 
 fn main() {
     // Run an event loop using Tidest's Runtime
@@ -18,7 +26,7 @@ impl State<Message> for App {
     fn new() -> Self {
         Self {
             notes: VerticalScroll::new(col![], 0), // create a new scrollable view holding an empty
-                                                   // column
+            // column
             note_number: 1,
             buffer: String::new(),
             exit: false,
@@ -31,7 +39,10 @@ impl State<Message> for App {
             Message::Exit => self.exit = true,
             Message::Type(input) => self.type_character(input),
             Message::Enter => {
-                self.notes.child().borrow_mut().add_child(label(format!("{}. {}", self.note_number, self.buffer)));
+                self.notes
+                    .child()
+                    .borrow_mut()
+                    .add_child(label(format!("{}. {}", self.note_number, self.buffer)));
                 self.buffer.clear();
                 self.note_number += 1;
             }
@@ -49,19 +60,13 @@ impl State<Message> for App {
         Some(Box::new(col![
             label("Notes! Hit Escape to exit."),
             vertical_pad(1),
-
             // build the typing prompt
             {
-                let mut prompt = row![
-                    label("Type a note: "),
-                    label(&self.buffer)
-                ];
+                let mut prompt = row![label("Type a note: "), label(&self.buffer)];
                 prompt.style().foreground(Color::Red).italic(true);
                 prompt
             },
-
             vertical_pad(1),
-
             self.notes.text() // get an owned handle to the scrolling view that can be rendered
         ]))
     }
@@ -72,7 +77,9 @@ impl App {
     fn type_character(&mut self, input: Input) {
         match input {
             Input::Character(c) => self.buffer.push(c),
-            Input::Backspace => { self.buffer.pop(); }
+            Input::Backspace => {
+                self.buffer.pop();
+            }
             _ => unreachable!(),
         }
     }
@@ -97,7 +104,7 @@ impl Event for Message {
             Input::Return => Some(Self::Enter),
             Input::Up => Some(Self::Up),
             Input::Down => Some(Self::Down),
-            _ => Some(Self::Type(input))
+            _ => Some(Self::Type(input)),
         }
     }
 }
