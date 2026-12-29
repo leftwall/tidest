@@ -29,7 +29,7 @@ impl Layout {
                 )
                 .as_str(),
             );
-            context.y += render.height as u64 + styling.column_child_pad();
+            context.y += render.height as i64 + styling.column_child_pad();
 
             if render.height as u16 > context.max_height {
                 context.max_height = 0;
@@ -66,7 +66,7 @@ impl Layout {
                 .as_str(),
             );
 
-            context.x += render_width as u64 + styling.row_child_pad();
+            context.x += render_width as u64 + styling.row_child_pad() as u64;
         }
 
         Render::new(buffer, width)

@@ -60,7 +60,7 @@ impl State<Message> for App {
                 prompt
             },
 
-            //vertical_pad(1),
+            vertical_pad(1),
 
             self.notes.text() // get an owned handle to the scrolling view that can be rendered
         ]))

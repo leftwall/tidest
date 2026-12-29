@@ -73,7 +73,10 @@ pub struct VerticalScrollText<T: Renderable>{
 impl<T> Renderable for VerticalScrollText<T>
 where T: Renderable
 {
-    fn render(&mut self, context: RenderContext, parent_style: Option<crate::render::Style>) -> Render {
+    fn render(&mut self, mut context: RenderContext, parent_style: Option<crate::render::Style>) -> Render {
+        // offset the vertical location of the lines
+        context.y -= self.inner.borrow().first_row as i64;
+
         // get the lines of the child's render
         let child_render = self.inner.borrow_mut().child.borrow_mut().render(context, parent_style);
         let child_render = child_render.as_str().to_string();

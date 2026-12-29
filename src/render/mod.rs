@@ -18,7 +18,7 @@ pub struct RenderContext {
     pub x: u64,
 
     /// The current Y position that the next Widget will be rendered at.
-    pub y: u64,
+    pub y: i64,
 
     /// The maximum width of the widget being rendered.
     pub max_width: u16,
