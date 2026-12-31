@@ -44,16 +44,13 @@ impl State<Message> for Counter {
         }
 
         // Build the interface
-        let mut layout = col![
+        col![
             label("Welcome to my counter app!"),
             label("Press Up to increase the number, Down to decrease the number, and q to exit!"),
             label(self.count).edit_styling(&|s| s.italic(true)) // inline styling via closure
-        ];
-
-        // Use the Style API to center the text and make it blue
-        layout.style().set_center(true).foreground(Color::Blue);
-
-        Some(Box::new(layout))
+        ]
+            .edit_styling(&|s| s.set_center(true).foreground(Color::Blue))
+            .into()
     }
 }
 

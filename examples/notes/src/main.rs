@@ -57,7 +57,7 @@ impl State<Message> for App {
             return None;
         }
 
-        Some(Box::new(col![
+        col![
             label("Notes! Hit Escape to exit, enter to finish a note, and use the mouse or arrow keys to scroll!"),
             vertical_pad(1),
 
@@ -65,7 +65,7 @@ impl State<Message> for App {
 
             vertical_pad(1),
             self.notes.text() // get an owned handle to the scrolling view that can be rendered
-        ]))
+        ].into() // Convert it into an Option<Interface>
     }
 }
 
