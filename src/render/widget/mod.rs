@@ -6,7 +6,7 @@ pub mod helpers;
 
 pub use helpers::{label, vertical_pad};
 
-use super::{RESET, Render, RenderContext, Renderable, Style, width};
+use super::{RESET, Render, RenderContext, Renderable, Style, width, Interface};
 
 /// # Widget
 /// One UI component. Holds a layout and a style. Widgets can be nested.
@@ -26,6 +26,13 @@ impl Renderable for Widget {
             self.styling
         };
         self.layout.render(style, context)
+    }
+}
+
+// Shorthand for converting a widget into the top-level interface type, useful in State::build();
+impl Into<Option<Interface>> for Widget {
+    fn into(self) -> Option<Interface> {
+        Some(Box::new(self))
     }
 }
 
