@@ -13,6 +13,12 @@ impl Layout {
         let mut buffer = String::new();
         let mut width = 0;
 
+        // move context to fixed location, if there is one
+        if let Some((x, y)) = styling.get_fixed_coordinate() {
+            context.x = x;
+            context.y = y;
+        }
+
         for child in children {
             let render = child.render(context, Some(styling));
             let render_width = render.width();
@@ -51,6 +57,12 @@ impl Layout {
         let mut width = 0;
         context.max_width /= children.len() as u16;
 
+        // move context to fixed location, if there is one
+        if let Some((x, y)) = styling.get_fixed_coordinate() {
+            context.x = x;
+            context.y = y;
+        }
+
         for child in children {
             let render = child.render(context, Some(styling));
             let render_width = render.width();
@@ -66,7 +78,7 @@ impl Layout {
                 .as_str(),
             );
 
-            context.x += render_width as u64 + styling.row_child_pad() as u64;
+            context.x += render_width as i64 + styling.row_child_pad() as i64;
         }
 
         Render::new(buffer, width)

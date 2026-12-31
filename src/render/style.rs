@@ -32,6 +32,7 @@ pub struct Style {
     row_child_pad: i64,
     column_child_pad: i64,
     center: Option<bool>,
+    fixed_coordinate: Option<(i64, i64)>,
 }
 
 impl Default for Style {
@@ -44,6 +45,7 @@ impl Default for Style {
             row_child_pad: 1, // i64 defaults to 0, so we implement Default manually
             column_child_pad: 0,
             center: None,
+            fixed_coordinate: None,
         }
     }
 }
@@ -64,6 +66,11 @@ impl fmt::Display for Style {
         }
         if let Some(bold) = self.bold {
             string.push_str(if bold { "\x1b[1m" } else { "\x1b[22m" });
+        }
+
+        // Fixed coordinates
+        if let Some((x, y)) = self.fixed_coordinate {
+            string.push_str(&format!("\x1b[{y};{x}H"));
         }
 
         write!(f, "{string}")
@@ -93,6 +100,17 @@ impl Style {
     pub fn bold(mut self, bold: bool) -> Self {
         self.bold = Some(bold);
         self
+    }
+
+    /// Set the fixed coordinate (in character cells) of the element, and return self
+    pub fn fixed_coordinate(mut self, coord: (i64, i64)) -> Self {
+        self.fixed_coordinate = Some(coord);
+        self
+    }
+
+    /// Get the fixed coordinate
+    pub(crate) fn get_fixed_coordinate(&self) -> Option<(i64, i64)> {
+        self.fixed_coordinate
     }
 
     /// Set whether to center the content

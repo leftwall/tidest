@@ -15,7 +15,7 @@ use std::fmt::Debug;
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub struct RenderContext {
     /// The current X position that the next Widget will be rendered at.
-    pub x: u64,
+    pub x: i64,
 
     /// The current Y position that the next Widget will be rendered at.
     pub y: i64,
