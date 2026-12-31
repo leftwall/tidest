@@ -4,7 +4,7 @@
 use super::*;
 use crate::render::RenderContext;
 use crate::render::style::*;
-use input::{enter_raw_mode, exit_raw_mode, set_stdin_nonblocking};
+use input::{enter_raw_mode, exit_raw_mode, set_stdin_nonblocking, set_stdin_blocking};
 
 use std::io::{Read, Write, stdout, stdin};
 
@@ -51,6 +51,7 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
         }
 
         exit_raw_mode();
+        set_stdin_blocking();
         self.send_exit_signals(); // show debug info before switching to user's buffer, to avoid
                                   // clutter
         print!("{SWITCH_TO_ORIGINAL_BUFFER}{SHOW_CURSOR}");
@@ -73,6 +74,8 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
     // Send exit signals and alert the user if that failed
     fn send_exit_signals(&mut self) {
         let mut success = true;
+        println!();
+
         for sender in &mut self.exit_channels {
             print!("Sending signal... ");
             match sender.send(()) {
@@ -80,9 +83,11 @@ impl<T: State<U>, U: Event> Runtime<T, U> {
                 Err(e) => { println!("Error {e:?}!"); success = false; }
             }
         }
+
         // If sending exit signal didn't succeed, await user input
         if !success {
-            println!("Some of the thread exit signals didn't send properly. Some background threads may still be running!\nPress any key to continue.");
+            println!("Some of the thread exit signals didn't send properly. Some background threads may still be running!\nPress enter to continue.");
+            let _ = stdout().flush();
             let _ = stdin().read_exact(&mut [0]);
         }
     }

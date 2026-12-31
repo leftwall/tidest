@@ -4,6 +4,7 @@
 #include <sys/ioctl.h>
 
 struct termios original_config;
+int non_blocking;
 
 void c_enter_raw_mode()
 {
@@ -23,7 +24,13 @@ void c_exit_raw_mode()
 void c_set_stdin_nonblocking()
 {
 	int stdin_flags = fcntl(0, F_GETFL, 0);
+	non_blocking = stdin_flags;
 	fcntl(0, F_SETFL, stdin_flags | O_NONBLOCK);
+}
+
+void c_set_stdin_blocking()
+{
+	fcntl(0, F_SETFL, non_blocking);
 }
 
 int c_terminal_width()

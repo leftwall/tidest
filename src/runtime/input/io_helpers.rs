@@ -8,6 +8,7 @@ unsafe extern "C" {
     fn c_enter_raw_mode();
     fn c_exit_raw_mode();
     fn c_set_stdin_nonblocking();
+    fn c_set_stdin_blocking();
     fn c_terminal_width() -> c_int;
     fn c_terminal_height() -> c_int;
 }
@@ -33,6 +34,13 @@ pub fn exit_raw_mode() {
 pub fn set_stdin_nonblocking() {
     unsafe {
         c_set_stdin_nonblocking();
+    }
+}
+
+/// Set `stdin` to blocking. This makes it block the program until a user types input.
+pub fn set_stdin_blocking() {
+    unsafe {
+        c_set_stdin_blocking();
     }
 }
 
