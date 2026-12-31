@@ -71,32 +71,32 @@ impl fmt::Display for Style {
 }
 
 impl Style {
-    /// Set foreground color and return a mutable reference to self
-    pub fn foreground(&mut self, color: Color) -> &mut Self {
+    /// Set foreground color and return self
+    pub fn foreground(mut self, color: Color) -> Self {
         self.foreground = Some(color);
         self
     }
 
-    /// Set background color and return a mutable reference to self
-    pub fn background(&mut self, color: Color) -> &mut Self {
+    /// Set background color and return self
+    pub fn background(mut self, color: Color) -> Self {
         self.background = Some(color);
         self
     }
 
-    /// Set whether to be italic and return a mutable reference to self
-    pub fn italic(&mut self, italic: bool) -> &mut Self {
+    /// Set whether to be italic and return self
+    pub fn italic(mut self, italic: bool) -> Self {
         self.italic = Some(italic);
         self
     }
 
-    /// Set whether to be bold and return a mutable reference to self
-    pub fn bold(&mut self, bold: bool) -> &mut Self {
+    /// Set whether to be bold and return self
+    pub fn bold(mut self, bold: bool) -> Self {
         self.bold = Some(bold);
         self
     }
 
     /// Set whether to center the content
-    pub fn set_center(&mut self, center: bool) -> &mut Self {
+    pub fn set_center(mut self, center: bool) -> Self {
         self.center = Some(center);
         self
     }
@@ -117,13 +117,13 @@ impl Style {
     }
 
     /// Set the number of characters of padding between child Widgets in a Row
-    pub fn set_row_child_pad(&mut self, pad: i64) -> &mut Self {
+    pub fn set_row_child_pad(mut self, pad: i64) -> Self {
         self.row_child_pad = pad;
         self
     }
 
     /// Set the number of characters of padding between child Widgets in a column
-    pub fn set_column_child_pad(&mut self, pad: i64) -> &mut Self {
+    pub fn set_column_child_pad(mut self, pad: i64) -> Self {
         self.column_child_pad = pad;
         self
     }
@@ -211,8 +211,7 @@ mod tests {
 
     #[test]
     fn style_fallback() {
-        let mut centered_parent = Style::default();
-        centered_parent.set_center(true);
+        let centered_parent = Style::default().set_center(true);
         assert!(Style::default().fall_back_to(centered_parent).get_center() == Some(true))
     }
 }

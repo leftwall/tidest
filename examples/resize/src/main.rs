@@ -45,17 +45,14 @@ impl State<Message> for ResizeApp {
             return None;
         }
 
-        let mut layout = col![
+        col![
             label("This app automatically resizes!"),
             label("This text should stay centered when you resize the terminal!"),
             label(format!(
                 "The terminal is currently {} characters wide and {} characters tall.",
                 self.width, self.height
             ))
-        ];
-        layout.style().set_center(true);
-
-        Some(Box::new(layout))
+        ].edit_styling(&|s| s.set_center(true)).into()
     }
 }
 

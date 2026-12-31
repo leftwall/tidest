@@ -57,6 +57,12 @@ impl Widget {
     {
         self.layout.add_child(Box::new(child));
     }
+
+    /// Accepts a closure that can modify this widget's styling, and returns self
+    pub fn edit_styling(mut self, f: &dyn Fn(Style) -> Style) -> Self {
+        self.styling = f(self.styling);
+        self
+    }
 }
 
 /// # Layout

@@ -58,14 +58,11 @@ impl State<Message> for App {
         }
 
         Some(Box::new(col![
-            label("Notes! Hit Escape to exit."),
+            label("Notes! Hit Escape to exit, enter to finish a note, and use the mouse or arrow keys to scroll!"),
             vertical_pad(1),
-            // build the typing prompt
-            {
-                let mut prompt = row![label("Type a note: "), label(&self.buffer)];
-                prompt.style().foreground(Color::Red).italic(true);
-                prompt
-            },
+
+            row![label("Type a note: "), label(&self.buffer)].edit_styling(&|s| s.foreground(Color::Red).italic(true)),
+
             vertical_pad(1),
             self.notes.text() // get an owned handle to the scrolling view that can be rendered
         ]))
