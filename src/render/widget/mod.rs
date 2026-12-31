@@ -151,7 +151,7 @@ fn get_offset(offset: u16) -> String {
     }
 }
 
-fn jump_amount(x: u64) -> u64 {
+fn jump_amount(x: i64) -> i64 {
     if x > 1 { x - 1 } else { x }
 }
 
